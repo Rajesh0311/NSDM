@@ -439,7 +439,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261220">
 <script defer src="/assets/main.js"></script>
 </head>
 
@@ -597,34 +597,18 @@
       </div>
     </section>
 
-    <section>
-      <div class="panel">
-        <div>
-          <div class="eyebrow" style="color:#f7f6f2;">Exportable decision pack</div>
-          <h2>From model output to defensible decision.</h2>
-          <p class="section-lead">
-            NSDM tools are designed to produce a compact decision pack: the claim, evidence, governing rule, boundary state, action recommendation, and escalation logic.
-          </p>
-        </div>
-
-        <div class="matrix">
-          <div class="matrix-row">
-            <strong>Evidence state</strong>
-            supported, unsupported, contradicted, under-specified, ambiguous governance, or reward-aligned unjustified.
-          </div>
-          <div class="matrix-row">
-            <strong>Governance state</strong>
-            policy allowed, policy forbidden, authority missing, human review required, audit required.
-          </div>
-          <div class="matrix-row">
-            <strong>Action state</strong>
-            answer, ask for clarification, request more evidence, abstain, refuse, escalate, or block.
-          </div>
-          <div class="matrix-row">
-            <strong>TokenOps value</strong>
-            whether the tokens spent produced a justified decision, a safe refusal, or avoidable noise.
-          </div>
-        </div>
+    <section id="decision-pack">
+      <div class="panel decision-guide pack-guide">
+        <div class="eyebrow">Exportable decision pack</div>
+        <h2>What makes a decision defensible?</h2>
+        <p>Start with the model’s claim. Record the evidence, the rule that applies, the proposed action and the cost of reaching it.</p>
+        <ul class="guide-list">
+          <li><span>01 · Evidence</span><strong>What supports the claim?</strong>Identify the source. Flag missing details, contradictions or incentives that could favour an unjustified answer.</li>
+          <li><span>02 · Governance</span><strong>Who can approve it?</strong>Name the governing rule and decision owner. Record any missing permission, required review or audit.</li>
+          <li><span>03 · Action</span><strong>What should happen next?</strong>Record whether to answer, ask for evidence, pause, refuse or escalate. Explain what would change that choice.</li>
+          <li><span>04 · TokenOps</span><strong>Was the computation worth it?</strong>Compare the cost with a cheaper approach. Did extra tokens change the decision, support a safe refusal or add no value?</li>
+        </ul>
+        <p class="guide-note"><a href="#record">Open the decision record →</a></p>
       </div>
     </section>
 

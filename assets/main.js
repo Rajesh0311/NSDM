@@ -349,3 +349,12 @@ document.getElementById('ri-download')?.addEventListener('click', e => {
   form.addEventListener('reset',()=>requestAnimationFrame(draw));
   draw();
 })();
+
+// Reuse real headings when a comparison table needs to stack on a small screen.
+for (const table of document.querySelectorAll('table.result-table')) {
+  const columns = Array.from(table.tHead?.rows[0]?.cells || [], th => th.textContent.trim());
+  const rows = Array.from(table.tBodies[0]?.rows || []);
+  if (!columns.length || !rows.length || rows.some(r => r.cells.length !== columns.length)) continue;
+  rows.forEach(row => Array.from(row.cells).forEach((cell,i) => cell.dataset.column = columns[i]));
+  table.classList.add('labelled-table');
+}

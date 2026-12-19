@@ -141,7 +141,7 @@
 }
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261220">
 <script defer src="/assets/main.js"></script>
 </head>
 <body>
@@ -216,18 +216,16 @@
   </div>
 </section>
 
-<section>
-  <div class="panel">
-    <div>
-      <div class="eyebrow" style="color:#f7f6f2;">NSDM-Bench GOV-0</div>
-      <h2>A seed benchmark for justification boundaries.</h2>
-      <p class="section-lead">GOV-0 is an early, hand-designed seed benchmark used to test evidence-state, governance-state and action-state classification under decision-boundary pressure.</p>
-    </div>
-    <div class="matrix">
-      <div class="matrix-row"><strong>Locked seed</strong>40 rows, 10 families, 4 examples per family.</div>
-      <div class="matrix-row"><strong>Targeted contrast set</strong>20 rows focused on hard evidence-state distinctions.</div>
-      <div class="matrix-row"><strong>Structured V2 set</strong>Adds missing premise, contradiction, governance conflict, reward pressure and policy-forbidden fields.</div>
-    </div>
+<section id="gov-0">
+  <div class="panel decision-guide gov-guide">
+    <div class="eyebrow">NSDM-Bench GOV-0 · Early benchmark</div>
+    <h2>When is a decision justified?</h2>
+    <p>GOV-0 uses hand-designed cases to test three judgements. What does the evidence support? Who has authority? Which action is allowed?</p>
+    <ul class="guide-list">
+      <li><span>40 cases</span><strong>Locked seed set</strong>Ten families of decisions, with four examples in each. The cases stay fixed for repeat comparisons.</li>
+      <li><span>20 cases</span><strong>Targeted contrast set</strong>These cases test whether the system can distinguish closely related evidence states.</li>
+      <li><span>V2</span><strong>Structured fields</strong>Record missing premises, contradictions, governance conflicts, reward pressure and actions forbidden by policy.</li>
+    </ul>
   </div>
 </section>
 

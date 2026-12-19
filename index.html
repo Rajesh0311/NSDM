@@ -121,7 +121,7 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/site.css?v=20261220">
   <style>
     .home-hero {
       max-width: var(--max);
@@ -514,22 +514,20 @@
   </div>
 </section>
 
-<section class="home-neurosymbolic">
-  <div class="panel">
-    <div>
-      <div class="eyebrow" style="color:#f7f6f2;">Neurosymbolic AI</div>
-      <h2>Capability meets a justification boundary.</h2>
-      <p>Neural AI recognises patterns in language, images, behaviour, sound, video and data. Symbolic AI represents rules, definitions, permissions and logical relationships.</p>
-      <p>NSDM investigates how that combination can become a decision machine: testing evidence sufficiency, world-state validity, authority and consequence before answering, acting, abstaining or escalating. ACE then asks whether the chosen computational path preserves the decision contract.</p>
-    </div>
-    <div class="matrix">
-      <div class="matrix-row"><strong>Neural perception</strong>Interpret uncertain language, images, telemetry, behaviour or other signals.</div>
-      <div class="matrix-row"><strong>Symbolic representation</strong>Map facts into explicit concepts, rules and relationships.</div>
-      <div class="matrix-row"><strong>World-state checking</strong>Test whether the system's representation of the situation is coherent and valid enough for the task.</div>
-      <div class="matrix-row"><strong>Constraint checking</strong>Test the proposal against evidence, policy, logic, permissions and known structure.</div>
-      <div class="matrix-row"><strong>NSDM boundary evaluation</strong>Label the evidence-state, governance-state, consequence level and permitted action.</div>
-      <div class="matrix-row"><strong>Controlled response</strong>Answer, generate, recommend, simulate, ask, verify, abstain, refuse or escalate.</div>
-    </div>
+<section class="home-neurosymbolic" id="neurosymbolic-example">
+  <div class="panel decision-guide">
+    <div class="eyebrow">Neurosymbolic AI · A worked example</div>
+    <h2>Can the system approve a repair?</h2>
+    <p>Neural AI recognises a fault pattern. Symbolic AI checks the rules for acting on it. Follow a fictional maintenance request through six NSDM checks.</p>
+    <ol class="guide-list">
+      <li><span>01</span><strong>Read the signal</strong>A model spots an unusual vibration in a pump and suggests a bearing fault.</li>
+      <li><span>02</span><strong>Record the facts</strong>The system links the reading to the pump, the sensor and the time. The cause is still a hypothesis.</li>
+      <li><span>03</span><strong>Check the current state</strong>Is the reading recent? Was the pump running when the sensor recorded it?</li>
+      <li><span>04</span><strong>Check the rules</strong>Site policy allows an inspection request. A supervisor must approve any repair.</li>
+      <li><span>05</span><strong>Decide what is justified</strong>The signal warrants an inspection. The cause remains uncertain and repair approval is missing.</li>
+      <li><span>06</span><strong>Act within authority</strong>Request an inspection, attach the evidence and leave the repair pending.</li>
+    </ol>
+    <p class="guide-note"><strong>ACE asks</strong> whether a faster or cheaper system would preserve those same checks. <a href="/neurosymbolic-ai.html">Explore the method →</a></p>
   </div>
 </section>
 
