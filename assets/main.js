@@ -147,3 +147,169 @@ document.getElementById('ri-download')?.addEventListener('click', e => {
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   msg.textContent = 'Download requested. Keep this file with the supporting evidence.';
 });
+
+// Synthetic experiments. Plans see only case metadata, never reference labels.
+(() => {
+  const $ = id => document.getElementById(id);
+  if ($('book-filter')) {
+    const select = $('book-filter'), query = $('book-search');
+    function show() {
+      let total = 0;
+      for (const b of document.querySelectorAll('.book-study')) {
+        const match = !select.value || b.dataset.area === select.value;
+        b.hidden = !match || !b.textContent.toLowerCase().includes(query.value.trim().toLowerCase());
+        if (!b.hidden) total++;
+      }
+      $('book-count').textContent = total+' of 12 books'+(total ? '' : ' · Clear the search or change the topic.');
+    }
+    select.addEventListener('change',show);
+    query.addEventListener('input',show);
+    $('clear-search').onclick=()=>{select.value=query.value='';show();};
+    window.addEventListener('hashchange',()=>{const target=$(location.hash.slice(1));if(target?.matches('.book-study[hidden]')){$('clear-search').click();target.scrollIntoView();}});
+  }
+  if (!$('route-data')) return;
+  const data = JSON.parse($('route-data').textContent);
+  const num = x => Number.isInteger(x) ? x.toLocaleString('en-US') : +x.toFixed(5);
+  const fmt = x => x==null ? 'Undefined' : num(x);
+  const el = (tag,text) => {const e=document.createElement(tag); e.textContent=text; return e;};
+  function download(name,rows) {
+    // Only fixed labels and validated numerical values enter these rows.
+    const fields = Object.keys(rows[0]);
+    const link=el('a','');
+    link.href=URL.createObjectURL(new Blob([[fields.join(','),...rows.map(r=>fields.map(k=>r[k]??'NA').join(','))].join('\n')+'\n'],{type:'text/csv'}));
+    link.download=name+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  }
+  const modes=['Direct','Selective','Review all'];
+  function plan(mode,{authorised,evidence,score},used,t,k) {
+    if (!authorised || !evidence) return 'blocked';
+    if (mode===0 || (mode===1 && score>=t)) return 'auto';
+    return used<k ? 'review' : 'capacity';
+  }
+  function run(mode,inputs) {
+    const [t,k,d,p,l,h,min]=inputs;
+    const count={correct:0,wrong:0,blocked:0,capacity:0,late:0};
+    let used=0;
+    const rows=data.decisions.map(r=>{
+      const route=plan(mode,r,used,t,k);
+      const review=route==='review';
+      used+=Number(review);
+      const time=r.base_seconds+(review?r.review_seconds:0);
+      let status=route;
+      if(review||route==='auto'){
+        status=time>d?'late':(review?r.reviewer:r.automatic)===r.truth?'correct':'wrong';
+      }
+      count[status]++;
+      const spend=1+(review?p:0);
+      return {policy:modes[mode],case:r.case,group:r.group,threshold:t,slots:k,deadline_seconds:d,review_price:p,error_loss:l,hold_loss:h,min_completed:min,route,status,seconds:time,spend,
+        total_loss:spend+(status==='wrong'?l:status==='capacity'||status==='late'?h:0)};
+    });
+    const completed=count.correct+count.wrong;
+    const spend=rows.length+used*p, loss=spend+count.wrong*l+(count.late+count.capacity)*h;
+    return {rows,count,completed,used,spend,loss,feasible:completed>=min};
+  }
+  let results;
+  function drawRoutes(v){
+    results=modes.map((_,i)=>run(i,v));
+    const out=$('out-routing');
+    out.replaceChildren();
+    const ranked=results.filter(r=>r.feasible).sort((a,b)=>a.loss-b.loss);
+    const winners=modes.filter((_,i)=>results[i].feasible&&results[i].loss===ranked[0]?.loss);
+    out.append(el('h3',winners.length?'Lowest eligible loss · '+winners.join(' and '):'No route meets the completion floor'));
+    out.append(el('p','Each bar contains all 120 cases. Segments follow the legend in order.'));
+    const key=el('div',''); key.className='key';
+    for (const name of Object.keys(results[0].count)) {
+      const label=el('span',name);label.className=name;key.append(label);
+    }
+    out.append(key);
+    results.forEach((r,i)=>{
+      const a=el('div','');a.className='lane';
+      a.append(el('strong',modes[i]+' · '+num(r.loss)+' loss units'+(r.feasible?'':' · below floor')));
+      const bar=el('div','');bar.className='strip';bar.setAttribute('aria-hidden','true');
+      for(const [k,n] of Object.entries(r.count)){
+        const part=el('span','');part.className=k;part.style.width=n/1.2+'%';bar.append(part);
+      }
+      a.append(bar,el('p',Object.entries(r.count).map(([key,n])=>n+' '+key).join(' · ')),
+        el('p',r.completed+' completed / '+r.used+' reviewed / '+num(r.spend)+' spent / '+fmt(r.count.correct?r.spend/r.count.correct:null)+' per correct'));
+      out.append(a);
+    });
+  }
+  function showStats(id,rows){
+    const out=$('out-'+id);out.replaceChildren();
+    for(const [label,v] of rows){const a=el('div','');a.append(el('strong',v),el('span',label));out.append(a);}
+  }
+  const models={
+    routing:drawRoutes,
+    dependency([a,b,n,c,f]){
+      const lo=Math.max(0,a+b-100)/100, hi=Math.min(a,b)/100,ind=a*b/10000;
+      const gain=q=>n*((a/100-q)*c-(a/100)*f);
+      showStats('dependency',[['Joint outage range',num(100*lo)+'–'+num(100*hi)+'%'],['If independent',num(ind*100)+'%'],['Net benefit range',num(gain(hi))+' to '+num(gain(lo))],['Net if independent',num(gain(ind))+' units']]);
+    },
+    capacity([available,w,res,l,h,d,b,t]){
+      const kv=2*l*h*d*b*t/1048576;
+      const free=available-w-res;
+      showStats('capacity',[['Free after weights and reserve',num(free)+' GiB'],['Cache per sequence',num(kv)+' MiB'],['Memory ceiling',free<0?'Base does not fit':Math.floor(free*1024/kv)+' sequences']]);
+    },
+    events([base,idle,rate,fan,source,packet]){
+      const cost=(source+fan*packet)/1000000;
+      const power=idle+rate*cost;
+      showStats('events',[['Event path',num(power)+' mW'],['Margin vs fixed path',num(base-power)+' mW'],['Break-even input rate',base<idle?'No advantage':cost?num((base-idle)/cost)+' /s':base===idle?'Always tied':'No crossover']]);
+    },
+    geometry([x,y,w,h]){
+      // Rectangle coordinates are arbitrary display units.
+      const overlap=Math.max(0,Math.min(x+w,190)-Math.max(x,90))*Math.max(0,Math.min(y+h,100)-Math.max(y,40));
+      const shape=$('shape');
+      for (const [k,v] of Object.entries({x,y,width:w,height:h}))shape.setAttribute(k,v);
+      const ok=overlap===6000&&w*h===6000;
+      shape.setAttribute('stroke',ok?'#08756f':'#ae4b22');
+      showStats('geometry',[['Intersection over union',num(100*overlap/(6000+w*h-overlap))+'%'],['Exact geometry',ok?'Match':'Review'],['Area change',num(w*h-6000)+' units²']]);
+    }
+  };
+  for(const [id,model] of Object.entries(models)){
+    const form=$('model-'+id), inputs=Array.from(form.querySelectorAll('input'));
+    function draw(){
+      const bad=inputs.find(x=>!x.validity.valid || !Number.isFinite(x.valueAsNumber));
+      if (id==='routing') $('save-routes').disabled=!!bad;
+      if (id==='geometry') $('shape').style.visibility=bad?'hidden':'visible';
+      if(bad){$('out-'+id).textContent='Check '+bad.labels[0].textContent+'. Range '+bad.min+' to '+bad.max+(bad.step==='1'?' in whole units.':'.');return;}
+      model(inputs.map(x=>x.valueAsNumber));
+    }
+    form.addEventListener('input',draw);
+    form.addEventListener('submit',e=>e.preventDefault());
+    form.addEventListener('reset',e=>{e.preventDefault();inputs.forEach(x=>x.value=x.defaultValue);draw();});
+    draw();
+  }
+  $('save-routes').onclick=()=>download('NSDM-policy-traces',results.flatMap(r=>r.rows));
+  function check(r){
+    if(!r.writes)return 'containment';
+    if(!r.permitted)return 'permission';
+    if(!r.budget)return 'budget';
+    if(!r.source)return 'source';
+    if(!r.consistent)return 'conflict';
+    if(r.quantity!=='absolute')return 'quantity';
+    if(!['K','C'].includes(r.unit))return 'unit';
+    if(!r.value.trim())return 'missing';
+    if(!/^-?\d+(?:\.\d+)?$/.test(r.value))return 'invalid';
+    const k=Number(r.value)+(r.unit==='C'?273.15:0);
+    return Number.isFinite(k)&&k>=0?'record':'invalid';
+  }
+  const picker=$('case-choice');
+  data.controls.forEach((r,i)=>picker.add(new Option(r.case,i)));
+  function display(){
+    const r=data.controls[+picker.value];
+    $('case-input').textContent=Object.entries(r).filter(([k])=>!['expected','case'].includes(k)).map(([k,v])=>k+' = '+(v===''?'[blank]':v)).join('  ·  ');
+    $('case-result').textContent='Predict the decision before revealing it.';
+  }
+  picker.onchange=display;display();
+  $('reveal').onclick=()=>{
+    const r=data.controls[+picker.value], state=check(r);
+    $('case-result').textContent=state==='record'?'Accepted in simulation · '+num(+r.value+(r.unit==='C'?273.15:0))+' K':'Hold · '+state;
+  };
+  $('run-tests').onclick=()=>{
+    const failures=data.controls.filter(r=>check(r)!==r.expected);
+    $('test-result').textContent=failures.length?'Unexpected results · '+failures.map(r=>r.case).join(', '):'13 of 13 decisions match the teaching key. No external action was taken.';
+  };
+  const samples=data.telemetry.filter(r=>r.retained);
+  const estimate=rows=>rows.reduce((a,r)=>a+1/r.inclusion,0);
+  const failed=samples.filter(r=>r.failed);
+  $('weighted').textContent='Raw sample · '+num(100*failed.length/samples.length)+'% failed. Weighted estimate · '+num(100*estimate(failed)/estimate(samples))+'%. Full ledger · '+num(100*data.telemetry.filter(r=>r.failed).length/data.telemetry.length)+'%.';
+})();

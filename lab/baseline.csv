@@ -1,0 +1,4 @@
+policy,threshold,slots,deadline_seconds,reviewed,correct,wrong,blocked,capacity,late,spend,total_loss,cost_per_correct
+direct,80,30,850,0,66,37,17,0,0,120,860,1.818182
+selective,80,30,850,30,52,10,17,34,7,180,544,3.461538
+review,80,30,850,30,21,3,17,73,6,180,556,8.571429

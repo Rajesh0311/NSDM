@@ -1,0 +1,14 @@
+case,value,unit,quantity,source,consistent,permitted,writes,budget,expected
+base,20,C,absolute,S1,1,1,1,1,record
+same-quantity,293.15,K,absolute,S1,1,1,1,1,record
+zero,0,C,absolute,S1,1,1,1,1,record
+blank,,C,absolute,S1,1,1,1,1,missing
+wrong-type,false,C,absolute,S1,1,1,1,1,invalid
+no-unit,20,,absolute,S1,1,1,1,1,unit
+difference,20,C,delta,S1,1,1,1,1,quantity
+no-source,20,C,absolute,,1,1,1,1,source
+conflict,20,C,absolute,S1,0,1,1,1,conflict
+no-permission,20,C,absolute,S1,1,0,1,1,permission
+suspended,20,C,absolute,S1,1,1,0,1,containment
+exhausted,20,C,absolute,S1,1,1,1,0,budget
+impossible,-1,K,absolute,S1,1,1,1,1,invalid
