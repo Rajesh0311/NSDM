@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Execution Evidence and Readiness</title>
-  <meta name="description" content="What has been measured, what remains a proposal and how optimizations earn admission.">
+  <title>Reliable Intelligence Experiments and Execution Evidence | NSDM</title>
+  <meta name="description" content="Experiments on thermal forecasting, information value, interrupted work and the cost of verified outcomes.">
   <link rel="canonical" href="https://neuro-symbolic-decisions.co.za/evidence.html">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="author" content="Rajesh Singh">
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NSDM Institute">
   <meta property="og:locale" content="en_ZA">
-  <meta property="og:title" content="Execution Evidence and Readiness">
-  <meta property="og:description" content="What has been measured, what remains a proposal and how optimizations earn admission.">
+  <meta property="og:title" content="Reliable Intelligence Experiments and Execution Evidence | NSDM">
+  <meta property="og:description" content="Experiments on thermal forecasting, information value, interrupted work and the cost of verified outcomes.">
   <meta property="og:url" content="https://neuro-symbolic-decisions.co.za/evidence.html">
   <meta property="og:image" content="https://neuro-symbolic-decisions.co.za/assets/nsdm-boundary-monolith-og-1200x630.png">
   <meta property="og:image:secure_url" content="https://neuro-symbolic-decisions.co.za/assets/nsdm-boundary-monolith-og-1200x630.png">
@@ -22,8 +22,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="NSDM Institute Boundary Monolith identity">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Execution Evidence and Readiness">
-  <meta name="twitter:description" content="What has been measured, what remains a proposal and how optimizations earn admission.">
+  <meta name="twitter:title" content="Reliable Intelligence Experiments and Execution Evidence | NSDM">
+  <meta name="twitter:description" content="Experiments on thermal forecasting, information value, interrupted work and the cost of verified outcomes.">
   <meta name="twitter:image" content="https://neuro-symbolic-decisions.co.za/assets/nsdm-boundary-monolith-og-1200x630.png">
   <meta name="twitter:image:alt" content="NSDM Institute Boundary Monolith identity">
   <script type="application/ld+json" data-nsdm-seo>
@@ -84,8 +84,8 @@
       "@type": "WebPage",
       "@id": "https://neuro-symbolic-decisions.co.za/evidence.html#webpage",
       "url": "https://neuro-symbolic-decisions.co.za/evidence.html",
-      "name": "Execution Evidence and Readiness",
-      "description": "What has been measured, what remains a proposal and how optimizations earn admission.",
+      "name": "Reliable Intelligence Experiments and Execution Evidence | NSDM",
+      "description": "Experiments on thermal forecasting, information value, interrupted work and the cost of verified outcomes.",
       "isPartOf": {
         "@id": "https://neuro-symbolic-decisions.co.za/#website"
       },
@@ -163,7 +163,65 @@
 </header>
 <main>
 
-<section class="hero"><div class="eyebrow">Inspect before accepting</div><h1>Performance earns meaning through correctness.</h1><p class="lead">A faster execution path is a candidate improvement. To accept it, first reconcile the workload, preserve its required semantics, account for its resources and verify the authority behind state-changing actions.</p></section>
+<section class="hero" id="experiments"><div class="eyebrow">Experiment record · 27 November – 19 December 2026</div><h1>What did the extra evidence buy?</h1>
+<p class="lead">We tested three ways an apparently good result can mislead. A model can fit the wrong evidence, a cost report can lose failed attempts, and two suppliers can share a single point of failure.</p>
+<div class="button-row"><a class="button" href="#thermal">Forecasts</a><a class="button secondary" href="#accounting">Cost and recovery</a><a class="button secondary" href="#access">Access and uncertainty</a><a class="button secondary" href="#evidence-2026-11-26">Earlier work</a></div></section>
+<section id="thermal">
+<div class="eyebrow">01 / Thermal forecasting · 15–19 December</div>
+<h2>Same energy, different information.</h2>
+<p class="section-lead">We gave a simulated heater two 100-second trials from the same starting temperature. Each schedule used 5 kJ. We rounded readings to two decimal places, fitted a thermal model and asked it to predict temperatures under a separate test schedule.</p>
+<figure class="card" style="margin:24px 0">
+<figcaption><strong>Tasks with all forecasts within 0.01 K</strong> · Exploratory comparison, 19 December</figcaption>
+<div class="trial"><strong>0 W then 50 W</strong><span>16 / 16</span><div><i style="width:100%"></i></div></div>
+<div class="trial"><strong>25 W then 25 W</strong><span>6 / 16</span><div><i style="width:37.5%"></i></div></div>
+<p>Worst absolute forecast error was 0.004042 K for cooling then heating and 0.216806 K for repeated heating. The 16 tasks share eight starting conditions, each with two forecast schedules.</p>
+</figure>
+<div class="note"><strong>The original test failed after rounding.</strong> At the original forecast tolerance of 10⁻⁸ K, all 240 full-precision cases passed and none of the 240 rounded cases passed. The chart uses a separate illustrative threshold, equivalent to one display increment. An operator would need to justify a threshold for the actual decision.</div>
+<p>Why did the schedules differ? Repeating a setting produced identical rounded readings in this simulation. Changing power exposed how the system responded to heat. Real sensors with independent noise could make repetition useful. We identified this comparison while exploring the results. It needs a fresh test.</p>
+<details class="log" open><summary>15–19 December · How the forecast test developed</summary>
+<p><strong>15 December.</strong> A fixed schedule used 25 W then 100 W. Each trial supplied readings at 25, 50 and 100 seconds. Across 16 tasks this gave 32 requests and 96 readings.</p>
+<p><strong>16 December.</strong> The fixed schedule passed all 16 noise-free fits. The largest target error was 3.553 × 10⁻¹⁵ K. That left little room to distinguish better policies.</p>
+<p><strong>17 December.</strong> A seeded assignment of power pairs passed 15 of 16 tasks. The cooling-only pair matched the observations but missed a heated forecast by 1.22554 K. Cooling alone revealed the ratio of heat loss to heat capacity. The forecast required more information.</p>
+<p><strong>18 December.</strong> We tested every pair on every task. Cooling alone failed 16 of 16 forecasts with errors from 0.436 to 2.726 K. All 240 combinations with at least one powered trial passed at full precision. Energy varied across pairs.</p>
+<p><strong>19 December.</strong> We replayed the powered cases with rounded inputs. The equal-energy comparison above emerged from that analysis. Next we plan to shift the rounding boundaries and check whether the ranking survives.</p>
+</details>
+<p><strong>Scope</strong> · CPU simulations and replayed development data. Simulated heat input measures a different quantity from the electricity used by a computer. These tests establish neither hardware savings nor field reliability.</p>
+</section>
+<section id="accounting">
+<div class="eyebrow">02 / Execution accounting · 1–14 December</div>
+<h2>What disappears when we count only successes?</h2>
+<p class="section-lead">On 11 December, a local test charged 24 attempts. Six ended with an unknown outcome and two were duplicates. That left 16 unique accepted readings.</p>
+<div class="grid two"><article class="card"><div class="tag">Successes alone</div><h3>16 ÷ 16 = 1.0</h3><p>Counting just accepted attempts erased one third of the charges.</p></article><article class="card"><div class="tag">All attempts</div><h3>24 ÷ 16 = 1.5</h3><p>Each accepted result consumed 1.5 charged units on average. These are simulated accounting units. They do not represent a supplier invoice.</p></article></div>
+<details class="log"><summary>1–4 December · Can we trust a receipt?</summary>
+<p><strong>1 December.</strong> Altered content with valid metadata passed the initial checks. Both tested policies missed ten reference flags.</p>
+<p><strong>2 December.</strong> Checking content against a trusted copy caught alterations, but replacing the trusted copy as well defeated the check. Matching bytes cannot establish source authenticity.</p>
+<p><strong>3 December.</strong> We tested restart behaviour, then raced two workers. Each 36-case race run recorded 64 charges, 36 unique accepted readings, four denied admissions and four charged attempts with unknown outcomes.</p>
+<p><strong>4 December.</strong> Crashes inserted at different stages left 12 charges, eight fetches observed by the test harness and four fetches recorded by the normal logging system before recovery. A missing log entry could mean the work never ran or that it ran before the log was written.</p></details>
+<details class="log"><summary>5–8 December · What happens when a write stalls?</summary>
+<p><strong>5 December.</strong> A held database lock blocked admission or dispatch without adding a charge or a fetch during the timeout.</p>
+<p><strong>6 December.</strong> When a reader blocked the final write, the writer could see provisional results. We compared retrying the commit, rolling back and closing the connection.</p>
+<p><strong>7 December.</strong> A bounded retry policy retained an unknown outcome when the retry budget ran out. It prevented an unbudgeted extra commit attempt.</p>
+<p><strong>8 December.</strong> Restart tests at four interruption points matched the original worker’s recorded states across 16 paired scenarios per run.</p></details>
+<details class="log"><summary>9–11 December · Can local limits protect a shared budget?</summary>
+<p><strong>9 December.</strong> Four separate stores each obeyed a local limit but together recorded 16 units against a nominal 12-attempt grant. The stores had no shared enforcement mechanism.</p>
+<p><strong>10 December.</strong> With a shared three-unit limit and two units already spent, only one of two competing workers won the final unit.</p>
+<p><strong>11 December.</strong> We combined admission, dispatch and settlement in eight scenarios per run. Retries and interruptions produced the 24-attempt accounting example above.</p></details>
+<details class="log"><summary>12–14 December · When can an interrupted case close?</summary>
+<p><strong>12 December.</strong> Only the clean, committed case passed a 12-scenario reconciliation test. Missing, mismatched or incomplete records blocked closure.</p>
+<p><strong>13 December.</strong> A separate recovery record allowed an evaluator to close interrupted cases as aborted while preserving the charges and the original evidence.</p>
+<p><strong>14 December.</strong> We interrupted recovery before and after commit and tested competing writers. All ten reopened databases retained their three charges each.</p></details>
+<p>These tests used saved data and local processes. They leave multi-host failures, independent verification and the behaviour of external billing systems open.</p></section>
+<section id="access">
+<div class="eyebrow">03 / Information value · 27–30 November</div>
+<h2>Can a second source fail with the first?</h2>
+<p class="section-lead">An alternative supplier only helps when it can deliver in the circumstances that defeated the first. Under shared failures, 54 of 486 settings designed assuming independence fell below their required completion level.</p>
+<details class="log"><summary>27–30 November · How we tested access assumptions</summary>
+<p><strong>27 November.</strong> Across 15 belief and price settings, using an interval for availability yielded no strict worst-case improvement over the point estimate rule.</p>
+<p><strong>28 November.</strong> Paying to check availability before requesting evidence reduced worst-case loss in 13 settings, increased it in 378 and tied in five. Of the remaining 324 settings, only the direct approach was feasible in 36 and neither approach was feasible in 288.</p>
+<p><strong>29 November.</strong> Holding the individual access probabilities fixed while making failures fully shared produced the 54 missed completion targets above.</p>
+<p><strong>30 November.</strong> For two channels with unequal availability and unknown dependence, the worst-case chance of reaching either equals the higher individual availability if both attempts fit the deadline. A backup alone guarantees no improvement.</p></details>
+<p>These counts describe constructed scenarios. Actual supplier reliability requires observations of joint outages. <a href="/research.html#rentier-research-context">How market signals become research questions →</a></p>
+<p><strong>Evidence status</strong> · These are summaries of internal development runs. Independent replication remains open. The November release below includes public source material for the earlier experiments.</p></section>
 <section id="evidence-2026-11-26"><div class="eyebrow">Evidence release · 26 November 2026</div><h2>Fewer observations and unfinished decisions are different results.</h2><div class="grid two"><article class="card"><div class="tag">Synthetic development replay · 25 November</div><h3>Same screen decisions, fewer readings</h3><p>On 128 existing development cases, early exit matched fixed-pair decisions with 203 rather than 256 readings: 63 FLAG and 65 CLEAR. The result validates short-circuiting for the specified screen; simulated time is not runtime or energy.</p><a href="/observation-cost.html">Read the methods and limits</a></article><article class="card"><div class="tag">Synthetic utility · 26 November</div><h3>Lower declared loss, less completion</h3><p>At declared q=1 and p=2, the cost-aware rule completed 53 screens and retained 75 INCOMPLETE. Fixed acquisition completed 128. Declared losses were 278 and 315.5 respectively. This is a tradeoff under authored assumptions, not matched-quality savings.</p><a href="/cheapest-answer-open.html">Read the interpretation</a></article><article class="card"><div class="tag">Original function behaviour reproduced</div><h3>When missing inputs became numbers</h3><p>Synthetic probes of the original supplied monitor functions produced confident numeric states, including 103 on a nominal 100-point scale. Claude reports a repair; the corrected source and rendered panels have not been independently verified here.</p><a href="/preserving-unknown.html">Inspect the technical case study</a></article><article class="card"><div class="tag">Open limitation</div><h3>Interface checks do not establish isolation</h3><p>Same-identity evaluator exposure remains unresolved. Trusted replay controls do not establish protection against hostile policies, protected held-out evaluation or autonomous scientific discovery.</p><a href="https://github.com/Rajesh0311/accelerated-computing-engineering/blob/86e891946b7b86fac53343702f415ce718454e02/publications/weekly/2026-11-26/RELEASE_VALIDATION.json">Inspect the release validation</a></article></div><p>Eight authored thermal families with repeated noise do not constitute 128 independent physical systems. Branch weights are analytic probabilities, not observed source reliability. No new learner gate, commercial validation or GPU performance is claimed.</p><div class="button-row"><a class="button" href="https://github.com/Rajesh0311/accelerated-computing-engineering/tree/86e891946b7b86fac53343702f415ce718454e02/publications/weekly/2026-11-26">Source, hashes and reproduction</a><a class="button secondary" href="/papers.html#ace-2026-11-26">Papers and essays</a></div></section>
 
 <section><h2>An optimization admissibility gate.</h2><figure class="visual-card"><img src="/assets/optimization-admissibility.svg" alt="Four checks cover request lifecycle, semantic equivalence, resource accounting and authority. Passing checks permits performance adjudication; failures remain inadmissible." width="1200" height="760" loading="lazy" decoding="async" style="width:100%;height:auto"><figcaption>Proposed evidence method. Each check needs workload-specific fixtures, scope and an explicit result.</figcaption></figure></section>

@@ -767,3 +767,10 @@ h3,
     padding: 18px;
   }
 }
+/* December experiment record */
+.trial {display:grid;grid-template-columns:1fr auto;gap:8px;margin:22px 0;font-variant-numeric:tabular-nums}
+.trial div {grid-column:1/-1;background:var(--soft);border-radius:6px}
+.trial i {display:block;background:var(--teal);height:14px;border-radius:6px}
+.log {border-bottom:1px solid var(--line);margin:12px 0}
+.log summary {cursor:pointer;font-weight:700;color:var(--teal-dark);padding:16px 0}
+.log p {max-width:78ch}
