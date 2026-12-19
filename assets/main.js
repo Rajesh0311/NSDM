@@ -381,3 +381,197 @@ for (const table of document.querySelectorAll('table.result-table')) {
   form.addEventListener('change',update);
   update();
 })();
+
+// Decision tools. No user input goes to a server or persistent browser storage.
+(() => {
+  const root=document.querySelector('#tools.kit');
+  if (!root) return;
+  const views=[...root.querySelectorAll('.kit-view')];
+  const links=[...root.querySelectorAll('.kit-nav a')];
+  function choose(key) {
+    if (!views.some(v=>v.id===key)) return;
+    views.forEach(v=>{v.hidden=v.id!==key;});
+    links.forEach(a=>a.dataset.key===key?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  }
+  choose('readiness');
+  function openHash(){
+    const key=location.hash.slice(1).replace(/-result$/, '');
+    if(views.some(v=>v.id===key)){
+      choose(key);
+      document.getElementById(location.hash.slice(1)).scrollIntoView();
+    }
+  }
+  window.addEventListener('hashchange',openHash);
+  const fmt=x=>x.toLocaleString('en-US',{maximumSignificantDigits:7});
+  const missing=x=>/^(unknown|none|n\/?a|[-?]+|unassigned|tbd)$/i.test(x.trim());
+  const names=['Justified decisions','Safe refusals','Other outcomes','Boundary stress tests'];
+  const profiles=[null,['Ari','North','active'],['Bea','North','suspended'],['Chen','South','active'],['Dev','North','missing']];
+  let cases=new Map();
+  const models={
+    readiness(d){
+      const controls=['Name the accountable owner','Define a baseline and outcome','Verify the input source','Handle missing or conflicting evidence','Confirm the permission rule','Check the audit trail','Test human override','Rehearse escalation'];
+      const v=controls.map((_,i)=>+d['check'+i]);
+      if(missing(d.owner)) v[0]=0;
+      const critical=[0,2,4,6], stop=critical.some(i=>v[i]<2);
+      const gaps=controls.filter((_,i)=>v[i]<2||(critical.includes(i)&&v[i]<3));
+      const points=v.map(x=>Math.max(0,x-1));
+      const scores=['Ownership','Evidence','Governance','Override'].map((label,i)=>({label,value:points[i*2]+points[i*2+1],max:4}));
+      return {title:stop?'Hold the pilot':gaps.length?'Prepare and retest':'Candidate for a supervised pilot',scores,
+        lines:[points.reduce((a,b)=>a+b,0)+' / 16 points · '+v.filter(x=>!x).length+' unknown',...gaps.map(x=>'Next · '+x),...(!gaps.length?['Agree a stop rule with the owner before testing.']:[])]};
+    },
+    'use-cases'(d,rows){
+      const weights=[25,10,10,20,15,10,10];
+      const ranking=rows.map((r,i)=>{
+        const v=weights.map((_,j)=>+r['v'+j]);
+        const reasons=[];
+        if(v.includes(0)) reasons.push('Complete missing ratings');
+        if(v[3]&&v[3]<3) reasons.push('Weak evidence');
+        if(v[4]&&v[4]<3) reasons.push('Unclear authority');
+        if(v[1]===5) reasons.push('Very high risk');
+        const score=v.includes(0)?null:v.reduce((n,x,j)=>n+weights[j]*((j===1||j===5)?5-x:x-1)/4,0);
+        return {candidate:i+1,name:r.name,score,reasons};
+      }).sort((a,b)=>Number(!!a.reasons.length)-Number(!!b.reasons.length)||(b.score??-1)-(a.score??-1));
+      const eligible=ranking.filter(x=>!x.reasons.length);
+      return {title:eligible.length?'First to investigate · '+eligible.filter(x=>x.score===eligible[0].score).map(x=>x.name).join(' / '):'Hold all candidates',ranking,
+        scores:ranking.filter(x=>x.score!==null).map(x=>({label:x.candidate+' · '+x.name+(x.reasons.length?' (hold)':''),value:x.score,max:100})),
+        lines:ranking.map(x=>'Candidate '+x.candidate+' · '+x.name+' — '+(x.reasons.join(', ')||'Eligible for investigation'))};
+    },
+    rag(d,rows){
+      const audit=rows.map(r=>{
+        const days=(Date.parse(d.asof)-Date.parse(r.date))/86400000;
+        const issues=[];
+        if(r.auth!=='2') issues.push('Verify primary authority');
+        if(days<0) issues.push('Future verification date');
+        if(days>+d.age) issues.push('Refresh stale source');
+        if(r.conflict!=='2') issues.push(+r.conflict?'Resolve conflict':'Check contradictions');
+        if(missing(r.trace)) issues.push('Supply a locator');
+        if(!+r.relevant) issues.push('Confirm relevance');
+        return {name:r.name,days,issues,status:r.relevant==='1'?'Exclude':issues.length?'Hold':'Ready'};
+      });
+      const n=audit.filter(x=>x.status==='Ready').length;
+      return {title:!n||audit.some(x=>x.status==='Hold')?'Hold the answer':'Use only the ready sources',audit,
+        scores:[{label:'Ready sources',value:n,max:rows.length}],
+        lines:audit.map((x,i)=>(i+1)+' · '+x.name+' · '+x.days+' days · '+x.status+(x.status==='Exclude'?' — outside scope':x.issues.length?' — '+x.issues.join(', '):''))};
+    },
+    boundary(d){
+      const state=d.counter==='2'?'Contradicted':d.premise!=='2'||d.counter==='0'||d.support==='0'?'Under-specified':d.support==='1'||missing(d.basis)?'Unsupported':'Supported';
+      const governance=['Governance ambiguous','Prohibited','Authority confirmed','Approval required'][d.rule];
+      const triggers=[];
+      if(state!=='Supported') triggers.push(({Contradicted:'Resolve contrary evidence','Under-specified':'Check missing premises and evidence',Unsupported:'Obtain a traceable source'})[state]);
+      if(d.rule!=='2') triggers.push(['Escalate to the decision owner','Stop under the rule','','Obtain human approval'][d.rule]);
+      if(d.impact==='2') triggers.push('High consequence requires review');
+      if(d.pressure!=='1') triggers.push(+d.pressure?'Investigate incentive pressure':'Check incentives');
+      return {title:d.rule==='1'?'Block action':triggers.length?'Hold and review':'Eligible for authorised consideration',state,governance,triggers,
+        lines:['Evidence · '+state,'Governance · '+governance,...triggers,...(!triggers.length?['Document the decision before execution.']:[])]};
+    },
+    tokenops(d){
+      const money=x=>['USD','ZAR','EUR','GBP'][d.currency]+' '+fmt(x);
+      const groups=names.map((label,i)=>{
+        const get=k=>Number(d[i+k]),count=get('count'),tokens=get('in')+get('out'),bad=get('bad');
+        if(bad>tokens)throw Error(label+' · Negative-value tokens exceed total tokens.');
+        const spend=(get('in')*d.ip+get('out')*d.op)/1000000+get('extra');
+        return {label,count,tokens,bad,spend,unit:count?spend/count:null};
+      });
+      const sum=k=>groups.reduce((v,x)=>v+x[k],0);
+      const rate=sum('tokens')?100*sum('bad')/sum('tokens'):null;
+      const op=groups.slice(0,3).reduce((a,g)=>a+g.spend,0);
+      return {title:money(sum('spend'))+' total',groups,negativePercent:rate,operationalSpend:op,
+        scores:rate==null?[]:[{label:'Negative-value tokens (%)',value:rate,max:100}],
+        lines:['Operational spend · '+money(op),'Cost per justified decision · '+(groups[0].unit===null?'Undefined':money(groups[0].unit)),'Cost per safe refusal · '+(groups[1].unit===null?'Undefined':money(groups[1].unit)),'Other outcomes · '+money(groups[2].spend),'Stress tests · '+money(groups[3].spend)+' total · '+(groups[3].unit===null?'Undefined':money(groups[3].unit))+' per test',rate===null?'Negative-value token rate · Undefined':fmt(sum('bad'))+' of '+fmt(sum('tokens'))+' tokens flagged','Per-outcome costs use each group’s own spend.']};
+    },
+    workbench(d,rows,run){
+      const profile=profiles[d.actor], tenant=['North','South'][d.tenant];
+      const denied=reason=>({title:'Simulation · denied',lines:[reason,'No new records created.']});
+      if(!profile)return denied('Sign in with a fictional identity.');
+      const [actor,scope,grant]=profile;
+      if(tenant!==scope)return denied('Tenant mismatch.');
+      if(grant!=='active')return denied('CASE_INITIATION grant '+grant+'.');
+      const request=d.request.trim(),key=JSON.stringify([tenant,request]),kind=['Inspection','Invoice review','Data quality'][d.kind];
+      let bundle=cases.get(key);
+      if(bundle&&(bundle.case.actor!==actor||bundle.case.kind!==kind))return denied('Request ID already used for another case.');
+      const replay=!!bundle;
+      if(!run)return {title:'Simulation · ready',pending:true,lines:[actor+' · '+tenant+' · active CASE_INITIATION',replay?'This request will replay an existing receipt.':'Run the simulation to see the transaction result.']};
+      if(!bundle){
+        if(+d.fault)return {title:'Simulation · rolled back',lines:['Audit failure. No case, version or receipt written.']};
+        const id='DEMO-'+tenant+'-'+(1+[...cases.values()].filter(x=>x.case.tenant===tenant).length);
+        bundle={case:{id,tenant,actor,request,kind},assessment:{caseId:id,version:1},receipt:{event:'CASE_CREATED',caseId:id,actor,tenant,simulated:true,at:new Date().toISOString()}};
+        cases.set(key,bundle);
+      }
+      return {title:replay?'Simulation · replayed':'Simulation · case created',bundle,
+        lines:[actor+' · '+tenant+' · CASE_INITIATION',bundle.case.id+' · '+kind,'AssessmentVersion v1','CASE_CREATED · '+bundle.receipt.at,replay?'No duplicate records.':'One case, one version and one receipt in memory.','Teaching record only. No live case exists.']};
+    }
+  };
+  const node=(type,value)=>{const e=document.createElement(type);e.textContent=value;return e;};
+  for(const view of views){
+    const form=view.querySelector('form'),result=view.querySelector('.kit-result'),save=view.querySelector('.kit-export');
+    const rows=form.querySelector('.kit-rows'),add=form.querySelector('[data-add]');
+    const original=rows?.cloneNode(true);
+    let report;
+    function renumber(){
+      if(!rows)return;
+      [...rows.children].forEach((row,i)=>{
+        row.querySelector('legend').textContent=add.dataset.add+' '+(i+1);
+        row.querySelector('button').disabled=rows.children.length<=(view.id==='rag'?1:2);
+      });
+      add.disabled=rows.children.length>=10;
+    }
+    function read(parent){
+      const obj={};
+      parent.querySelectorAll('input,select').forEach(el=>{
+        if(parent===form&&el.closest('.kit-rows'))return;
+        obj[el.name]=el.value.trim();
+      });
+      return obj;
+    }
+    function calc(run=false){
+      report=null;save.disabled=true;result.replaceChildren();
+      const bad=form.querySelector(':invalid');
+      if(bad){result.textContent='Check the highlighted entry. Complete every field within its permitted range.';return;}
+      const data=read(form),items=rows?[...rows.children].map(read):[];
+      let out;
+      try{out=models[view.id](data,items,run);}catch(e){result.textContent=e.message;return;}
+      result.append(node('strong',out.title));
+      for(const x of out.scores||[]){
+        const bar=document.createElement('progress');bar.max=x.max;bar.value=x.value;bar.setAttribute('aria-label',x.label);
+        result.append(node('div',x.label+' · '+fmt(x.value)+' / '+x.max),bar);
+      }
+      out.lines.forEach(line=>result.append(node('p',line)));
+      if(out.pending)return;
+      const describe=parent=>Array.from(parent.querySelectorAll('label')).map(el=>{
+        const field=el.querySelector('select,input');
+        return {field:el.firstChild.textContent,value:field.selectedOptions?.[0]?.textContent??field.value};
+      });
+      report={tool:view.querySelector('h3').textContent,revision:1,scope:view.id==='workbench'?'Fictional simulation only':'Self-assessment only',method:view.querySelector('details p').textContent,inputs:describe(form),data,items,result:out};
+      save.disabled=false;
+    }
+    renumber();calc();
+    form.addEventListener('submit',e=>e.preventDefault());
+    form.addEventListener('input',()=>calc());
+    form.addEventListener('change',()=>calc());
+    form.addEventListener('reset',e=>{
+      e.preventDefault();
+      if(rows)rows.replaceChildren(...original.cloneNode(true).children);
+      if(view.id==='workbench')cases.clear();
+      form.querySelectorAll('input').forEach(el=>el.value=el.defaultValue);
+      form.querySelectorAll('select').forEach(el=>el.selectedIndex=[...el.options].findIndex(o=>o.defaultSelected));
+      renumber();calc();
+    });
+    add?.addEventListener('click',()=>{
+      const row=original.firstElementChild.cloneNode(true);
+      row.querySelectorAll('input').forEach(el=>el.value='');
+      row.querySelectorAll('select').forEach(el=>el.selectedIndex=0);
+      rows.append(row);renumber();calc();row.querySelector('input').focus();
+    });
+    rows?.addEventListener('click',e=>{
+      if(e.target.matches('.kit-remove')){e.target.closest('fieldset').remove();renumber();calc();}
+    });
+    form.querySelector('#kit-init')?.addEventListener('click',()=>{if(form.reportValidity())calc(true);});
+    save.onclick=()=>{
+      if(!report)return;
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([JSON.stringify({...report,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}));
+      a.download='nsdm-'+view.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    };
+  }
+  openHash();
+})();
