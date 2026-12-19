@@ -946,3 +946,45 @@ body .manuscript pre{white-space:pre-wrap;overflow-wrap:anywhere}
   .result-table.labelled-table tbody tr td:first-child{background:var(--soft);color:var(--teal-dark);border-radius:14px 14px 0 0;font-weight:750}
   .result-table.labelled-table tbody tr td::before{content:attr(data-column);display:block;font-size:13px;font-weight:700;color:#476366;margin-bottom:3px}
 }
+/* Reader guides and introduction */
+.studio .read-index{background:var(--soft);padding:20px;border-radius:16px;margin:20px 0}
+.read-index div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:4px 12px;margin-top:12px}
+.read-index a,.read-back,.guide-paths a{display:block;padding:9px 0;font-weight:650}
+.read-back{width:fit-content}
+.source-pair,.guide-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.source-pair>div,.guide-paths article{padding:clamp(16px,2vw,26px);background:var(--soft);border-radius:16px}
+.source-pair h3{font-size:19px;line-height:1.35;color:var(--teal-dark)}
+.source-pair p,.book-example p{margin:8px 0}
+.book-example{padding:20px;border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 14px 14px 0}
+.book-example a,.source-pair a,.about section a:not(.button){font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.studio .practice-list{list-style:none;padding:0}
+.studio .practice-list li{padding:14px 0;border-top:1px solid var(--line)}
+.practice-list strong{display:block;color:var(--teal-dark)}
+.book-study .fine{margin-top:0}
+.book-study .byline{margin-bottom:4px}
+.isbn{white-space:nowrap}
+.about-art{margin:0}
+.about-art figcaption{font-size:15px;line-height:1.4;color:#425c5d;padding:12px 0}
+.guide-paths span{display:block;color:var(--teal);font-weight:bold;margin-bottom:12px}
+.about h2{max-width:32ch;text-wrap:balance}
+.lesson-board{background:#073d40;color:white;padding:clamp(16px,3vw,32px);border-radius:20px;margin:22px 0}
+.lesson-board p,.lesson-key{color:white;font-size:15px;margin:0}
+.lesson-key{display:flex;flex-wrap:wrap;gap:10px 20px}
+.lesson-key span::before{content:"";width:12px;height:12px;border-radius:3px;display:inline-block;background:var(--tone);margin-right:6px}
+.lesson-key span:nth-child(1),.lesson-line i:nth-child(1){--tone:#8de3cb}
+.lesson-key span:nth-child(2),.lesson-line i:nth-child(2){--tone:#ff9b81}
+.lesson-key span:nth-child(3),.lesson-line i:nth-child(3){--tone:#ffda82}
+.lesson-key span:nth-child(4),.lesson-line i:nth-child(4){--tone:#b6c8db}
+.lesson-line{height:24px;display:flex;border-radius:6px;overflow:hidden;margin:8px 0 20px}
+.lesson-line i{background:var(--tone)}
+.lesson-board strong{display:block;font-size:19px;margin-top:16px}
+.lesson-result{margin:28px 0}
+.lesson-answer{padding:24px;background:var(--amber-soft);border-radius:16px;border:1px solid #f0d6a9}
+.lesson-answer p{margin:6px 0}
+#lesson-choice fieldset{border:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin:0;min-width:0}
+#lesson-choice legend{font-weight:700;padding:0;margin-bottom:8px}
+#lesson-choice label{display:flex;gap:6px;align-items:center;padding:11px;background:#e3efeb;border-radius:10px;cursor:pointer}
+#lesson-choice label:has(:checked){background:var(--teal-dark);color:white}
+#lesson-choice input{width:18px;height:18px;margin:0;accent-color:#007b76}
+@media(max-width:740px){.source-pair,.guide-paths{grid-template-columns:1fr}.book-example{padding:14px}.read-index a{padding:10px 0}}
+@media(min-width:941px) and (max-width:1040px){.ri-primary{gap:12px;font-size:14px}}

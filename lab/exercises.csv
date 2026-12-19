@@ -1,195 +1,195 @@
-reading,chapter,original NSDM exercise,lab
-Architecture and AI,1,Separate the design brief from the generated proposal,geometry
-Architecture and AI,2,Label which design choice requires human responsibility,geometry
-Architecture and AI,3,Draw the input and output of each learned component,geometry
-Architecture and AI,4,Compare the same brief as text and as a sketch,geometry
-Architecture and AI,5,Perturb one latent control and identify unintended changes,geometry
-Architecture and AI,6,Compare drawing precision across two representations,geometry
-Architecture and AI,7,Assign each design phase a verification owner,geometry
-Architecture and AI,8,Record which references may be reused and who approves,geometry
-Architecture and AI,9,Translate a brief into measurable acceptance constraints,geometry
-Architecture and AI,10,Test whether two interfaces expose the same settings,geometry
-Architecture and AI,11,Log the parameters behind a chosen output,geometry
-Architecture and AI,12,Hold the brief fixed while changing one condition,geometry
-Architecture and AI,13,Separate composition from material and camera instructions,geometry
-Architecture and AI,14,Check a fixed landmark across frames,geometry
-Architecture and AI,15,Vary one parameter and measure constraint drift,geometry
-Architecture and AI,16,Export the workflow before changing its nodes,geometry
-Architecture and AI,17,Repeat with a fixed seed and a changed checkpoint,geometry
-Architecture and AI,18,Compare a guided outline against the original geometry,geometry
-Architecture and AI,19,Track window count across successive frames,geometry
-Architecture and AI,20,Measure the effect of resizing on proportions,geometry
-Architecture and AI,21,Check mesh dimensions against the source sketch,geometry
-Architecture and AI,22,Separate identity consistency from dimensional accuracy,geometry
-Architecture and AI,23,Test whether one region changes its neighbour,geometry
-Architecture and AI,24,Validate units at the parametric interface,geometry
-Architecture and AI,25,Round-trip an approved parameter through the visual pipeline,geometry
-Architecture and AI,26,Compare two editors on an identical masked change,geometry
-Architecture and AI,27,Hold out a design family when evaluating a style adapter,geometry
-Architecture and AI,28,Check viewpoint consistency across a walkthrough,geometry
-Architecture and AI,29,Locate the first stage where geometry drifts,geometry
-Architecture and AI,30,Rebuild a saved workflow without relying on interface history,geometry
-Artificial Intelligence — Transcending Traditional Paradigms,1,Name the task before claiming intelligence,routing
-Artificial Intelligence — Transcending Traditional Paradigms,2,Use a search or rule baseline before training,routing
-Artificial Intelligence — Transcending Traditional Paradigms,3,Separate vague membership from probability of an event,routing
-Artificial Intelligence — Transcending Traditional Paradigms,4,Split by source entity to detect leakage,routing
-Artificial Intelligence — Transcending Traditional Paradigms,5,Measure error by representation and subgroup,routing
-Artificial Intelligence — Transcending Traditional Paradigms,6,Construct a reward that can improve while outcomes deteriorate,routing
-Artificial Intelligence — Transcending Traditional Paradigms,7,Compare fluent output against retrieved evidence,routing
-Artificial Intelligence — Transcending Traditional Paradigms,8,Record the environment state before an agent acts,routing
-Artificial Intelligence — Transcending Traditional Paradigms,9,Hold a neural score fixed while changing a symbolic constraint,routing
-Artificial Intelligence — Transcending Traditional Paradigms,10,Write competing explanations for the same behaviour,routing
-Artificial Intelligence — Transcending Traditional Paradigms,11,Distinguish a simulated intention from a physical effect,routing
-Artificial Intelligence — Transcending Traditional Paradigms,12,Specify validation at every system interface,routing
-Artificial Intelligence — Transcending Traditional Paradigms,13,Replay old cases after learning a new task,routing
-Artificial Intelligence — Transcending Traditional Paradigms,14,Test whether changing a cited reason changes the decision,routing
-Artificial Intelligence — Transcending Traditional Paradigms,15,State which prediction would change the next experiment,routing
-Building AI Agents,1,Specify a terminal state before adding tools,routing
-Building AI Agents,2,Separate governing instructions from retrieved context,routing
-Building AI Agents,3,Reject a well-formed payload with an invalid unit,routing
-Building AI Agents,4,List the evidence lost at a handover,routing
-Building AI Agents,5,Replay a state transition twice and count effects,routing
-Building AI Agents,6,Compare a team to one agent at the same budget,routing
-Building AI Agents,7,Switch models and compare action decisions,routing
-Building AI Agents,8,Define what the protocol transports and what it cannot authorise,routing
-Building AI Agents,9,Version the procedure independently of model weights,routing
-Building AI Agents,10,Measure review time for generated changes,routing
-Building AI Agents,11,Expire a memory and check whether the answer changes,routing
-Building AI Agents,12,Limit tool permissions in a simulated sandbox,routing
-Building AI Agents,13,Count transcription errors reaching the action layer,routing
-Building AI Agents,14,Keep an allowed control alongside every denial test,routing
-Building AI Agents,15,Reconstruct an attempt from its harness trace,routing
-Building AI Agents,16,Stop a stalled loop without losing the last receipt,routing
-Building AI Agents,17,Check exportability of state before delegating hosting,routing
-Building AI Agents,18,Score the path separately from the answer,routing
-Building AI Agents,19,Recover an interrupted job without repeating a side effect,routing
-Building AI Agents,20,Define the verifier and rollback rule before adding retries,routing
-Building AI Agents,21,Remove one specialist and re-evaluate the same tasks,routing
-Building AI Agents,22,Separate a portable engineering principle from a product forecast,routing
-Inference Engineering,0,Draw the complete request path,capacity
-Inference Engineering,1,Set time to first output and completion budgets,capacity
-Inference Engineering,2,Split prompt processing from generation cost,capacity
-Inference Engineering,3,Record precision and usable memory before selecting hardware,capacity
-Inference Engineering,4,Count intermediate memory traffic saved by fusion,capacity
-Inference Engineering,5,Challenge a quantised or cached run with boundary cases,capacity
-Inference Engineering,6,Compare latency units across text and audio workloads,capacity
-Inference Engineering,7,Reconcile queueing and idle capacity with cost per accepted result,capacity
-Jailbreaking LLMs,1,Separate unsafe text from an unauthorised effect,controls
-Jailbreaking LLMs,2,Map the control owner for each trust boundary,controls
-Jailbreaking LLMs,3,Begin with read-only access and a tested escalation path,controls
-Jailbreaking LLMs,4,Identify where a user-visible input is mistaken for verified evidence,controls
-Jailbreaking LLMs,5,Trace the impact of a failed control using a fictional incident,controls
-Jailbreaking LLMs,6,Measure both prevented mistakes and blocked legitimate work,controls
-Jailbreaking LLMs,7,Specify a bounded defensive evaluation with positive controls,controls
-Jailbreaking LLMs,8,Keep read access while suspending external effects in a drill,controls
-Jailbreaking LLMs,9,Record who can restore service and review an appeal,controls
-Jailbreaking LLMs,10,Name one future dependency that would invalidate the current assurance case,controls
-Large Language Models — The Hard Parts,1,Check whether a deterministic rule solves the task,controls
-Large Language Models — The Hard Parts,2,Compare repeated answers against a stable human rubric,controls
-Large Language Models — The Hard Parts,3,Separate judge agreement from task success,controls
-Large Language Models — The Hard Parts,4,Ablate the cited source and inspect the answer,controls
-Large Language Models — The Hard Parts,5,Pass valid syntax with a wrong value through a semantic validator,controls
-Large Language Models — The Hard Parts,6,Identify the most costly harmful outcome,controls
-Large Language Models — The Hard Parts,7,Compare model grading with a blind human adjudication sample,controls
-Large Language Models — The Hard Parts,8,Test alignment on a new distribution and include refusals,controls
-Large Language Models — The Hard Parts,9,Reprice longer workflows after token prices fall,controls
-Large Language Models for Chemists,1,Separate a generated hypothesis from a measured fact,controls
-Large Language Models for Chemists,2,Normalise units while retaining the original observation,controls
-Large Language Models for Chemists,3,Split records by source before predicting a property,controls
-Large Language Models for Chemists,4,Require an explicit missing value when the source is silent,controls
-Large Language Models for Chemists,5,Attach the passage and conditions to every extracted number,controls
-Large Language Models for Chemists,6,Separate representational validity from empirical feasibility,controls
-Large Language Models for Chemists,7,Replay an extraction from its saved inputs and versions,controls
-Large Language Models for Chemists,8,Define who may release a record and correct errors,controls
-Neuromorphic Engineering,1,State what the biological analogy leaves out,events
-Neuromorphic Engineering,2,Count data movement alongside arithmetic,events
-Neuromorphic Engineering,3,Compare event rate with fixed-step update rate,events
-Neuromorphic Engineering,4,Define a spike observation and its temporal resolution,events
-Neuromorphic Engineering,5,Sweep an integration threshold against missed events,events
-Neuromorphic Engineering,6,Compare a simple model with a detailed reference at equal task error,events
-Neuromorphic Engineering,7,Perturb connectivity and observe output stability,events
-Neuromorphic Engineering,8,Include idle draw in an energy claim,events
-Neuromorphic Engineering,9,Stress shared routing with a burst at fixed mean rate,events
-Neuromorphic Engineering,10,Count conversion costs at the memory boundary,events
-Neuromorphic Engineering,11,Separate emulated performance from native measurements,events
-Neuromorphic Engineering,12,Measure error after encoding and decoding a known signal,events
-Neuromorphic Engineering,13,Retest learned representations under a changed event distribution,events
-"Observability Engineering, second edition",1,Ask which new question a trace can answer,sampling
-"Observability Engineering, second edition",2,Compare intended behaviour with the deployed path,sampling
-"Observability Engineering, second edition",3,Identify a failure hidden by a service average,sampling
-"Observability Engineering, second edition",4,Instrument one end-to-end request first,sampling
-"Observability Engineering, second edition",5,Join state and outcome in a structured event,sampling
-"Observability Engineering, second edition",6,Remove sensitive fields before adding more dimensions,sampling
-"Observability Engineering, second edition",7,Propagate a trace identifier across a handoff,sampling
-"Observability Engineering, second edition",8,Compare a slow slice to a matched fast one,sampling
-"Observability Engineering, second edition",9,State a falsifiable expectation before adding telemetry,sampling
-"Observability Engineering, second edition",10,Make an agent explain which evidence its diagnostic query used,sampling
-"Observability Engineering, second edition",11,Define eligible user journeys for a service objective,sampling
-"Observability Engineering, second edition",12,Calculate the remaining error budget after a burst,sampling
-"Observability Engineering, second edition",13,Compare storage layouts on a known query,sampling
-"Observability Engineering, second edition",14,Measure how aggregation changes the ability to reconstruct one case,sampling
-"Observability Engineering, second edition",15,Weight sampled events by inverse inclusion probability,sampling
-"Observability Engineering, second edition",16,Measure loss induced by a telemetry filter,sampling
-"Observability Engineering, second edition",17,Agree on one definition of a successful task,sampling
-"Observability Engineering, second edition",18,Link a regression to a deployment version,sampling
-"Observability Engineering, second edition",19,Compare device time with server time,sampling
-"Observability Engineering, second edition",20,Separate tail latency from average throughput,sampling
-"Observability Engineering, second edition",21,Connect prompt and model versions to verified outcomes,sampling
-"Observability Engineering, second edition",22,Identify one case-study assumption that fails locally,sampling
-"Observability Engineering, second edition",23,Measure time from incident to a tested correction,sampling
-"Observability Engineering, second edition",24,Draw a feedback loop that shifts a bottleneck,sampling
-"Observability Engineering, second edition",25,Locate duplicated collection across tools,sampling
-"Observability Engineering, second edition",26,Compare investigation time saved with storage and review costs,sampling
-"Observability Engineering, second edition",27,Name the decision that would justify retaining a field,sampling
-"Observability Engineering, second edition",28,Give the on-call team a measurable learning goal,sampling
-"Observability Engineering, second edition",29,Include migration labour in build versus buy,sampling
-"Observability Engineering, second edition",30,Run an export drill before renewing a vendor,sampling
-"Observability Engineering, second edition",31,Measure the reliability of the telemetry pipeline itself,sampling
-"Observability Engineering, second edition",32,List one newly answerable question and one remaining blind spot,sampling
-Reliability Engineering,1,Model partial restoration after a maintenance action,dependency
-Reliability Engineering,2,Normalise observed failures by test exposure,dependency
-Reliability Engineering,3,Enumerate which component combinations satisfy the service,dependency
-Reliability Engineering,4,Classify failures by consequences as well as frequency,dependency
-Reliability Engineering,5,"Link a failure mode to cause, detection, mitigation and owner",dependency
-Reliability Engineering,6,Validate a defect-risk model on another release,dependency
-Reliability Engineering,7,Specify the discrete interval in which a failure is observed,dependency
-Reliability Engineering,8,Separate detection accuracy from operator workload,dependency
-Reliability Engineering,9,Compare planned replacement against waiting for failure,dependency
-Reliability Engineering,10,Ask whether stress changes the failure mechanism,dependency
-Reliability Engineering,11,Measure false alarms when the baseline variance is estimated,dependency
-Reliability Engineering,12,Test whether shared maintenance windows lower total downtime,dependency
-Reliability Engineering,13,Vary decision weights to see when the preferred option changes,dependency
-Reliability Engineering,14,State who is still at risk at the start of each interval,dependency
-Reliability Engineering,15,Estimate how often a stable process would trigger intervention,dependency
-Reliability Engineering,16,Hold marginal availability fixed while increasing overlap,dependency
-Reliability Engineering,17,Compare isolated and clustered shocks at equal event count,dependency
-Reliability Engineering,18,Include the support burden after the initial sale,dependency
-The Developer’s Playbook for Large Language Model Security,1,Define what harm a flawed answer can cause,controls
-The Developer’s Playbook for Large Language Model Security,2,Rank controls by the application risk they address,controls
-The Developer’s Playbook for Large Language Model Security,3,Draw the boundary between untrusted context and an authorised tool,controls
-The Developer’s Playbook for Large Language Model Security,4,Keep quoted instructions inert in the review workflow,controls
-The Developer’s Playbook for Large Language Model Security,5,Minimise sensitive context before inference,controls
-The Developer’s Playbook for Large Language Model Security,6,Check a plausible answer against an independent record,controls
-The Developer’s Playbook for Large Language Model Security,7,Separate read permissions from write authority,controls
-The Developer’s Playbook for Large Language Model Security,8,Reserve a strict attempt budget before invoking expensive work,controls
-The Developer’s Playbook for Large Language Model Security,9,Inventory upstream dependencies and owners,controls
-The Developer’s Playbook for Large Language Model Security,10,Construct a fictional incident timeline and mark unknowns,controls
-The Developer’s Playbook for Large Language Model Security,11,Require release evidence for each model change,controls
-The Developer’s Playbook for Large Language Model Security,12,Assign responsibility for residual risk and recovery,controls
-The Scaling Curve,1,State the outcome whose improvement matters,capacity
-The Scaling Curve,2,Compare added computation with a stronger simple method,capacity
-The Scaling Curve,3,Ask which metric actually follows a scaling trend,capacity
-The Scaling Curve,4,Identify how organisational incentives change a research choice,capacity
-The Scaling Curve,5,Trace the financing constraint behind a compute forecast,capacity
-The Scaling Curve,6,Separate release timing from technical readiness,capacity
-The Scaling Curve,7,Test whether two written principles prescribe conflicting actions,capacity
-The Scaling Curve,8,Distinguish an interpretable feature from a causal mechanism,capacity
-The Scaling Curve,9,Compare a reassuring style with calibrated uncertainty,capacity
-The Scaling Curve,10,Specify a capability threshold and a response before measuring,capacity
-The Scaling Curve,11,List the extra conditions required for a benefit to reach users,capacity
-The Scaling Curve,12,Estimate the delay between capability and institutional adaptation,capacity
-The Scaling Curve,13,Separate top-line demand from contribution per accepted task,capacity
-The Scaling Curve,14,Keep contested interpretations outside operational ground truth,capacity
-The Scaling Curve,15,Test a change in regional availability or supplier access,capacity
-The Scaling Curve,16,Name a bottleneck that can flatten an apparent exponential,capacity
-The Scaling Curve,17,State what evidence would reverse the scaling narrative,capacity
+reading,chapter,original NSDM exercise,lab,chapter topic,ISBN,edition,guide
+Architecture and AI,1,Separate the design brief from the generated proposal,geometry,The designer’s role,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,2,Label which design choice requires human responsibility,geometry,AI in design,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,3,Draw the input and output of each learned component,geometry,Data and models,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,4,Compare the same brief as text and as a sketch,geometry,Learning architectures,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,5,Perturb one latent control and identify unintended changes,geometry,Latent variables,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,6,Compare drawing precision across two representations,geometry,Drawing and simulation,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,7,Assign each design phase a verification owner,geometry,Architectural workflows,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,8,Record which references may be reused and who approves,geometry,Responsibility and authorship,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,9,Translate a brief into measurable acceptance constraints,geometry,Writing a brief,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,10,Test whether two interfaces expose the same settings,geometry,Interface choice,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,11,Log the parameters behind a chosen output,geometry,Commands,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,12,Hold the brief fixed while changing one condition,geometry,Design scenarios,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,13,Separate composition from material and camera instructions,geometry,Prompt structure,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,14,Check a fixed landmark across frames,geometry,Motion control,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,15,Vary one parameter and measure constraint drift,geometry,Parameter settings,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,16,Export the workflow before changing its nodes,geometry,Node workflows,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,17,Repeat with a fixed seed and a changed checkpoint,geometry,Model checkpoints,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,18,Compare a guided outline against the original geometry,geometry,Structural guidance,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,19,Track window count across successive frames,geometry,Animation consistency,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,20,Measure the effect of resizing on proportions,geometry,Resizing and alignment,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,21,Check mesh dimensions against the source sketch,geometry,Sketch to mesh,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,22,Separate identity consistency from dimensional accuracy,geometry,Reference images,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,23,Test whether one region changes its neighbour,geometry,Regional control,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,24,Validate units at the parametric interface,geometry,Connecting design tools,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,25,Round-trip an approved parameter through the visual pipeline,geometry,Parametric inputs,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,26,Compare two editors on an identical masked change,geometry,Image editing,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,27,Hold out a design family when evaluating a style adapter,geometry,Custom training,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,28,Check viewpoint consistency across a walkthrough,geometry,Immersive display,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,29,Locate the first stage where geometry drifts,geometry,Workflow diagnosis,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Architecture and AI,30,Rebuild a saved workflow without relying on interface history,geometry,Repeatable shortcuts,9781003637691,CRC Press · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-1
+Artificial Intelligence — Transcending Traditional Paradigms,1,Name the task before claiming intelligence,routing,Origins of AI,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,2,Use a search or rule baseline before training,routing,Early problem solving,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,3,Separate vague membership from probability of an event,routing,Soft computing,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,4,Split by source entity to detect leakage,routing,Learning from patterns,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,5,Measure error by representation and subgroup,routing,Representation learning,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,6,Construct a reward that can improve while outcomes deteriorate,routing,Learning from rewards,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,7,Compare fluent output against retrieved evidence,routing,Language models,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,8,Record the environment state before an agent acts,routing,Agents and action,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,9,Hold a neural score fixed while changing a symbolic constraint,routing,Neural and symbolic reasoning,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,10,Write competing explanations for the same behaviour,routing,Cognitive architectures,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,11,Distinguish a simulated intention from a physical effect,routing,Embodied intelligence,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,12,Specify validation at every system interface,routing,System design,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,13,Replay old cases after learning a new task,routing,Continual learning,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,14,Test whether changing a cited reason changes the decision,routing,Explanations,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Artificial Intelligence — Transcending Traditional Paradigms,15,State which prediction would change the next experiment,routing,Future claims,9783031910845,Springer · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-2
+Building AI Agents,1,Specify a terminal state before adding tools,routing,The agent loop,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,2,Separate governing instructions from retrieved context,routing,Instructions and context,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,3,Reject a well-formed payload with an invalid unit,routing,Tools and output formats,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,4,List the evidence lost at a handover,routing,Handoffs,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,5,Replay a state transition twice and count effects,routing,State graphs,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,6,Compare a team to one agent at the same budget,routing,Teams of agents,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,7,Switch models and compare action decisions,routing,Portability,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,8,Define what the protocol transports and what it cannot authorise,routing,Communication protocols,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,9,Version the procedure independently of model weights,routing,Reusable skills,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,10,Measure review time for generated changes,routing,Coding assistants,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,11,Expire a memory and check whether the answer changes,routing,Memory and retrieval,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,12,Limit tool permissions in a simulated sandbox,routing,Execution boundaries,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,13,Count transcription errors reaching the action layer,routing,Multiple media,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,14,Keep an allowed control alongside every denial test,routing,Safety controls,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,15,Reconstruct an attempt from its harness trace,routing,Agent harnesses,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,16,Stop a stalled loop without losing the last receipt,routing,Continuous operation,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,17,Check exportability of state before delegating hosting,routing,Managed execution,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,18,Score the path separately from the answer,routing,Evaluation and observability,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,19,Recover an interrupted job without repeating a side effect,routing,Asynchronous deployment,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,20,Define the verifier and rollback rule before adding retries,routing,Loop design,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,21,Remove one specialist and re-evaluate the same tasks,routing,Engineering assistant case,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Building AI Agents,22,Separate a portable engineering principle from a product forecast,routing,Future directions,9783032390967,Springer · imprint dated 2027,https://neuro-symbolic-decisions.co.za/reading-room.html#book-3
+Inference Engineering,0,Draw the complete request path,capacity,The inference path,9798994359723,Baseten Books · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-4
+Inference Engineering,1,Set time to first output and completion budgets,capacity,Service requirements,9798994359723,Baseten Books · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-4
+Inference Engineering,2,Split prompt processing from generation cost,capacity,Model choice,9798994359723,Baseten Books · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-4
+Inference Engineering,3,Record precision and usable memory before selecting hardware,capacity,Hardware,9798994359723,Baseten Books · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-4
+Inference Engineering,4,Count intermediate memory traffic saved by fusion,capacity,Software and fusion,9798994359723,Baseten Books · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-4
+Inference Engineering,5,Challenge a quantised or cached run with boundary cases,capacity,Serving techniques,9798994359723,Baseten Books · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-4
+Inference Engineering,6,Compare latency units across text and audio workloads,capacity,Multiple media,9798994359723,Baseten Books · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-4
+Inference Engineering,7,Reconcile queueing and idle capacity with cost per accepted result,capacity,Production operation,9798994359723,Baseten Books · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-4
+Jailbreaking LLMs,1,Separate unsafe text from an unauthorised effect,controls,Security consequences,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,2,Map the control owner for each trust boundary,controls,System boundaries,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,3,Begin with read-only access and a tested escalation path,controls,Enterprise deployment,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,4,Identify where a user-visible input is mistaken for verified evidence,controls,Design weaknesses,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,5,Trace the impact of a failed control using a fictional incident,controls,Impact assessment,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,6,Measure both prevented mistakes and blocked legitimate work,controls,Defensive controls,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,7,Specify a bounded defensive evaluation with positive controls,controls,Assurance reviews,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,8,Keep read access while suspending external effects in a drill,controls,Incident response,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,9,Record who can restore service and review an appeal,controls,Governance,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Jailbreaking LLMs,10,Name one future dependency that would invalidate the current assurance case,controls,Emerging risks,9798868829581,Apress · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-5
+Large Language Models — The Hard Parts,1,Check whether a deterministic rule solves the task,controls,First principles,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models — The Hard Parts,2,Compare repeated answers against a stable human rubric,controls,Evaluation gaps,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models — The Hard Parts,3,Separate judge agreement from task success,controls,Evaluation tools,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models — The Hard Parts,4,Ablate the cited source and inspect the answer,controls,Context construction,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models — The Hard Parts,5,Pass valid syntax with a wrong value through a semantic validator,controls,Output formats,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models — The Hard Parts,6,Identify the most costly harmful outcome,controls,Safety concerns,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models — The Hard Parts,7,Compare model grading with a blind human adjudication sample,controls,Safety evaluation,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models — The Hard Parts,8,Test alignment on a new distribution and include refusals,controls,Alignment case,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models — The Hard Parts,9,Reprice longer workflows after token prices fall,controls,Falling costs,9798341622524,O’Reilly · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-6
+Large Language Models for Chemists,1,Separate a generated hypothesis from a measured fact,controls,Scientific questions,9781003669012,CRC Press · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-7
+Large Language Models for Chemists,2,Normalise units while retaining the original observation,controls,Digital records,9781003669012,CRC Press · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-7
+Large Language Models for Chemists,3,Split records by source before predicting a property,controls,Machine learning,9781003669012,CRC Press · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-7
+Large Language Models for Chemists,4,Require an explicit missing value when the source is silent,controls,Language models,9781003669012,CRC Press · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-7
+Large Language Models for Chemists,5,Attach the passage and conditions to every extracted number,controls,Literature mining,9781003669012,CRC Press · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-7
+Large Language Models for Chemists,6,Separate representational validity from empirical feasibility,controls,Generative models,9781003669012,CRC Press · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-7
+Large Language Models for Chemists,7,Replay an extraction from its saved inputs and versions,controls,Coding and automation,9781003669012,CRC Press · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-7
+Large Language Models for Chemists,8,Define who may release a record and correct errors,controls,Privacy,9781003669012,CRC Press · first edition · 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-7
+Neuromorphic Engineering,1,State what the biological analogy leaves out,events,Neural computation,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,2,Count data movement alongside arithmetic,events,Circuits and precision,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,3,Compare event rate with fixed-step update rate,events,Spiking networks,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,4,Define a spike observation and its temporal resolution,events,Signals and spikes,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,5,Sweep an integration threshold against missed events,events,Integrate-and-fire models,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,6,Compare a simple model with a detailed reference at equal task error,events,Detailed neuron models,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,7,Perturb connectivity and observe output stability,events,Circuit behaviour,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,8,Include idle draw in an energy claim,events,Low-power circuits,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,9,Stress shared routing with a burst at fixed mean rate,events,Communication and routing,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,10,Count conversion costs at the memory boundary,events,Memory devices,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,11,Separate emulated performance from native measurements,events,Computing theory,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,12,Measure error after encoding and decoding a known signal,events,Neural engineering,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+Neuromorphic Engineering,13,Retest learned representations under a changed event distribution,events,Learning with spikes,9781003143499,CRC Press · first edition · 2022,https://neuro-symbolic-decisions.co.za/reading-room.html#book-8
+"Observability Engineering, second edition",1,Ask which new question a trace can answer,sampling,Observability basics,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",2,Compare intended behaviour with the deployed path,sampling,Intent and production,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",3,Identify a failure hidden by a service average,sampling,Origins,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",4,Instrument one end-to-end request first,sampling,Instrumentation,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",5,Join state and outcome in a structured event,sampling,Structured events,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",6,Remove sensitive fields before adding more dimensions,sampling,Wide events,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",7,Propagate a trace identifier across a handoff,sampling,OpenTelemetry,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",8,Compare a slow slice to a matched fast one,sampling,Exploration,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",9,State a falsifiable expectation before adding telemetry,sampling,Development feedback,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",10,Make an agent explain which evidence its diagnostic query used,sampling,AI agents,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",11,Define eligible user journeys for a service objective,sampling,Service objectives,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",12,Calculate the remaining error budget after a burst,sampling,Alert response,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",13,Compare storage layouts on a known query,sampling,Retriever storage,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",14,Measure how aggregation changes the ability to reconstruct one case,sampling,ClickHouse storage,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",15,Weight sampled events by inverse inclusion probability,sampling,Sampling,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",16,Measure loss induced by a telemetry filter,sampling,Telemetry pipelines,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",17,Agree on one definition of a successful task,sampling,Shared vocabulary,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",18,Link a regression to a deployment version,sampling,Delivery pipelines,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",19,Compare device time with server time,sampling,Mobile and web,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",20,Separate tail latency from average throughput,sampling,Performance,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",21,Connect prompt and model versions to verified outcomes,sampling,Language model traces,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",22,Identify one case-study assumption that fails locally,sampling,Intercom case,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",23,Measure time from incident to a tested correction,sampling,Learning speed,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",24,Draw a feedback loop that shifts a bottleneck,sampling,Systems thinking,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",25,Locate duplicated collection across tools,sampling,Tool ecosystem,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",26,Compare investigation time saved with storage and review costs,sampling,Business case,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",27,Name the decision that would justify retaining a field,sampling,Investment assessment,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",28,Give the on-call team a measurable learning goal,sampling,Organisational change,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",29,Include migration labour in build versus buy,sampling,Build or buy,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",30,Run an export drill before renewing a vendor,sampling,Vendor relationships,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",31,Measure the reliability of the telemetry pipeline itself,sampling,Internal instrumentation,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+"Observability Engineering, second edition",32,List one newly answerable question and one remaining blind spot,sampling,Future directions,9798341608412,O’Reilly · second edition · June 2026,https://neuro-symbolic-decisions.co.za/reading-room.html#book-9
+Reliability Engineering,1,Model partial restoration after a maintenance action,dependency,Partial restoration,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,2,Normalise observed failures by test exposure,dependency,Software failure models,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,3,Enumerate which component combinations satisfy the service,dependency,Component thresholds,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,4,Classify failures by consequences as well as frequency,dependency,Recall reports,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,5,"Link a failure mode to cause, detection, mitigation and owner",dependency,Failure modes,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,6,Validate a defect-risk model on another release,dependency,Software quality,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,7,Specify the discrete interval in which a failure is observed,dependency,Discrete lifetimes,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,8,Separate detection accuracy from operator workload,dependency,Network monitoring,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,9,Compare planned replacement against waiting for failure,dependency,Replacement policies,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,10,Ask whether stress changes the failure mechanism,dependency,Accelerated testing,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,11,Measure false alarms when the baseline variance is estimated,dependency,Variance monitoring,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,12,Test whether shared maintenance windows lower total downtime,dependency,Wind turbine maintenance,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,13,Vary decision weights to see when the preferred option changes,dependency,Aircraft maintenance,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,14,State who is still at risk at the start of each interval,dependency,Discrete failure rates,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,15,Estimate how often a stable process would trigger intervention,dependency,Control limits,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,16,Hold marginal availability fixed while increasing overlap,dependency,Common causes,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,17,Compare isolated and clustered shocks at equal event count,dependency,Shock models,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+Reliability Engineering,18,Include the support burden after the initial sale,dependency,Warranty and maintenance,9789819812554,World Scientific · 2025,https://neuro-symbolic-decisions.co.za/reading-room.html#book-10
+The Developer’s Playbook for Large Language Model Security,1,Define what harm a flawed answer can cause,controls,Application harm,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,2,Rank controls by the application risk they address,controls,Risk categories,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,3,Draw the boundary between untrusted context and an authorised tool,controls,Trust boundaries,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,4,Keep quoted instructions inert in the review workflow,controls,Instruction integrity,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,5,Minimise sensitive context before inference,controls,Sensitive data,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,6,Check a plausible answer against an independent record,controls,Output reliability,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,7,Separate read permissions from write authority,controls,Permissions,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,8,Reserve a strict attempt budget before invoking expensive work,controls,Budgets,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,9,Inventory upstream dependencies and owners,controls,Dependencies,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,10,Construct a fictional incident timeline and mark unknowns,controls,Incident learning,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,11,Require release evidence for each model change,controls,Security across operations,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Developer’s Playbook for Large Language Model Security,12,Assign responsibility for residual risk and recovery,controls,Responsible design,9781098162207,O’Reilly · first edition · September 2024,https://neuro-symbolic-decisions.co.za/reading-room.html#book-11
+The Scaling Curve,1,State the outcome whose improvement matters,cost,Early influences,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,2,Compare added computation with a stronger simple method,cost,Learning at scale,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,3,Ask which metric actually follows a scaling trend,cost,Scale and language,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,4,Identify how organisational incentives change a research choice,cost,Organisational change,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,5,Trace the financing constraint behind a compute forecast,cost,Financing,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,6,Separate release timing from technical readiness,cost,Launch pressure,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,7,Test whether two written principles prescribe conflicting actions,cost,Constitutional rules,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,8,Distinguish an interpretable feature from a causal mechanism,cost,Interpretability,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,9,Compare a reassuring style with calibrated uncertainty,cost,Behaviour design,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,10,Specify a capability threshold and a response before measuring,cost,Scaling thresholds,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,11,List the extra conditions required for a benefit to reach users,cost,Optimistic scenarios,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,12,Estimate the delay between capability and institutional adaptation,cost,Risk scenarios,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,13,Separate top-line demand from contribution per accepted task,cost,Growth claims,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,14,Keep contested interpretations outside operational ground truth,cost,Consciousness claims,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,15,Test a change in regional availability or supplier access,cost,Geopolitics,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,16,Name a bottleneck that can flatten an apparent exponential,cost,Feedback loops,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12
+The Scaling Curve,17,State what evidence would reverse the scaling narrative,cost,Future choices,9798248966547,First edition · 2026 · narrative account,https://neuro-symbolic-decisions.co.za/reading-room.html#book-12

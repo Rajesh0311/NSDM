@@ -358,3 +358,26 @@ for (const table of document.querySelectorAll('table.result-table')) {
   rows.forEach(row => Array.from(row.cells).forEach((cell,i) => cell.dataset.column = columns[i]));
   table.classList.add('labelled-table');
 }
+
+// About page. Reprice the Field Lab baseline while keeping its decisions fixed.
+(() => {
+  const form = document.getElementById('lesson-choice');
+  if (!form) return;
+  const rows = JSON.parse(document.getElementById('lesson-data').textContent);
+  const names = ['Direct','Selective','Review all'];
+  const notes = [
+    'Direct answers finish 103 cases. At this low error price the model tolerates 37 mistakes. An error limit could rule this out.',
+    'Selective review avoids 27 errors compared with direct answers. It also leaves 41 more cases unfinished.',
+    'Reviewing every eligible case is the lowest-loss policy at this price. Only 24 decisions finish on time because review capacity runs out.'
+  ];
+  function update() {
+    const price = Number(form.elements.harm.value);
+    const totals = rows.map(r=>r.spend+r.wrong*price+4*(r.capacity+r.late));
+    const best = totals.indexOf(Math.min(...totals));
+    document.getElementById('lesson-winner').textContent = names[best]+' · '+totals[best]+' units';
+    document.getElementById('lesson-why').textContent = notes[best];
+    document.getElementById('lesson-totals').textContent = totals.map((x,i)=>names[i]+' '+x).join(' · ');
+  }
+  form.addEventListener('change',update);
+  update();
+})();

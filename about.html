@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-ZA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About the NSDM Institute | ACE × NSDM</title><meta name="description" content="Learn how to evaluate AI decisions, test their reliability and calculate what better evidence, human review and computation are worth.">
+<link rel="canonical" href="https://neuro-symbolic-decisions.co.za/about.html"><meta property="og:title" content="About the NSDM Institute | ACE × NSDM">
+<meta property="og:description" content="Learn how to evaluate AI decisions, test their reliability and calculate what better evidence, human review and computation are worth."><meta property="og:url" content="https://neuro-symbolic-decisions.co.za/about.html">
+<meta property="og:image" content="https://neuro-symbolic-decisions.co.za/assets/study1.webp">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/site.css?v=20261220b"><script defer src="/assets/main.js?v=20261220b"></script>
+</head><body><a class="ri-skip" href="#main">Skip to content</a>
+<header><nav class="ri-nav" aria-label="Main">
+<a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
+<div class="ri-primary"><a href="/index.html">Home</a><a href="/about.html" aria-current="page">About</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div>
+<details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/about.html">About &amp; how to start</a><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/reading-room.html">Reading room</a><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/review-value.html">Review value</a><a href="/field-lab.html">Field lab</a><a href="/action-states.html">Action states</a><a href="/governance.html">Governance</a><a href="/use-cases.html">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
+</nav></header>
+<main id="main" class="studio about">
+<section class="hero"><div class="split"><div>
+<div class="eyebrow">About the NSDM Institute</div>
+<h1>When should we trust an AI decision?</h1>
+<p class="lead">We teach you how to check an AI recommendation, decide when a person should step in and measure whether the result was worth the cost.</p>
+<div class="button-row"><a class="button" href="#example">Try an example</a><a class="button secondary" href="#paths">Find your starting point</a></div>
+</div><figure class="about-art"><img class="study-art" src="/assets/study1.webp" width="1536" height="1024" alt="A mechanical gate sends individual marbles along different paths."><figcaption>One decision at a time. What can go through, what needs checking and what must wait?</figcaption></figure></div></section>
+<section><div class="eyebrow">Our purpose</div><h2>Reliable intelligence should be affordable and open to scrutiny.</h2>
+<p class="lead">Our mission is to help people prove when more evidence, more computing power or another opinion improves an outcome. We start with a decision, compare it with a simpler alternative and count what went wrong as well as what worked.</p>
+<div class="source-pair"><div><h3>NSDM · Neurosymbolic Decision Machine</h3><p>Neural models recognise patterns. Explicit rules check facts, evidence and permissions. Together they help decide whether to act, ask a question, wait or involve a person.</p><a href="/index.html#neurosymbolic-example">Follow a repair request →</a></div>
+<div><h3>ACE · Accelerated Computing Engineering</h3><p>We test how hardware and software affect the same decision. A faster processor may save little time if most of the work is waiting for data or approval.</p><a href="/tools.html#speed">Test a speed claim →</a></div></div>
+</section>
+<section id="example"><div class="eyebrow">A two-minute lesson · Synthetic data</div>
+<h2>Should a person check every answer?</h2>
+<p>A team receives 120 cases. It can review only 30. Every policy blocks the same 17 cases for missing evidence or authority. The rest must finish within 850 seconds each. Which policy would you choose?</p>
+<div class="lesson-board">
+<div class="lesson-key"><span>Correct</span><span>Wrong</span><span>Unfinished</span><span>Blocked</span></div>
+<div id="lesson-bars"><strong>Direct answers</strong><p>66 correct · 37 wrong · 0 unfinished · 17 blocked</p><div class="lesson-line" aria-hidden="true"><i style="width:55.0%"></i><i style="width:30.833333333333336%"></i><i style="width:0.0%"></i><i style="width:14.166666666666668%"></i></div><strong>Selective review</strong><p>52 correct · 10 wrong · 41 unfinished · 17 blocked</p><div class="lesson-line" aria-hidden="true"><i style="width:43.333333333333336%"></i><i style="width:8.333333333333334%"></i><i style="width:34.16666666666667%"></i><i style="width:14.166666666666668%"></i></div><strong>Review all eligible cases</strong><p>21 correct · 3 wrong · 79 unfinished · 17 blocked</p><div class="lesson-line" aria-hidden="true"><i style="width:17.5%"></i><i style="width:2.5%"></i><i style="width:65.83333333333334%"></i><i style="width:14.166666666666668%"></i></div></div>
+<p>Each bar represents 120 cases. Unfinished work includes late answers and cases still waiting for review.</p></div>
+<div class="split lesson-result"><div><h3>Change the price of a mistake</h3><p>Each case costs one unit to process. A review costs two more. An unfinished case costs four extra. Choose a loss for each wrong answer.</p>
+<form id="lesson-choice"><fieldset><legend>Loss per wrong answer</legend><label><input type="radio" name="harm" value="2"> 2 units</label><label><input type="radio" name="harm" value="20" checked> 20 units</label><label><input type="radio" name="harm" value="100"> 100 units</label></fieldset></form>
+<noscript>With JavaScript disabled, the comparison shows the 20-unit example.</noscript></div>
+<div class="lesson-answer" aria-live="polite"><div class="eyebrow">Lowest modelled loss</div><h3 id="lesson-winner">Selective review · 544 units</h3><p id="lesson-why">Selective review avoids 27 errors compared with direct answers. It also leaves 41 more cases unfinished.</p><p id="lesson-totals">Direct 860 · Selective 544 · Review all 556</p></div></div>
+<p><strong>Now add a service requirement.</strong> If at least 63 answers must arrive on time, only the direct policy qualifies. It also makes 37 errors. If that is unacceptable, none of the three policies meets both requirements.</p>
+<p class="fine">This exercise reuses the <a href="/lab/baseline.csv">Field Lab baseline</a>. Costs are illustrative. No customer outcomes or measured savings are implied.</p>
+<a class="button" href="/field-lab.html#routing">Change the review budget</a></section>
+<section id="paths"><div class="eyebrow">How to use this site</div><h2>Start with the question you need to answer.</h2>
+<div class="guide-paths">
+<article><span>01 / Learn</span><h3>How does it work?</h3><p>Learn the difference between confidence, evidence and permission. Choose a worked example in the Reading Room. No book purchase or coding required.</p><a href="/primers.html">Learn the basics →</a><a href="/reading-room.html">Browse the twelve guides →</a></article>
+<article><span>02 / Build</span><h3>Will it work under pressure?</h3><p>Change one assumption in a lab. Compare the outcome with the baseline. Download the data, rerun it and write down what would make your design fail.</p><a href="/field-lab.html">Run a lab →</a><a href="/programme.html">Follow the programme →</a></article>
+<article><span>03 / Decide</span><h3>Is it worth paying for?</h3><p>Pick a service target. Include mistakes, delays and human time. Compare against your current process and save a decision record using fictional or de-identified inputs.</p><a href="/tools.html#cost">Price a verified outcome →</a><a href="/tools.html#record">Create a record →</a></article>
+<article><span>04 / Verify</span><h3>How strong is the claim?</h3><p>Check the data source, comparison and failure cases. Look for a fresh test before relying on an exploratory result. Follow the paper’s stated review status.</p><a href="/evidence.html">Inspect the experiments →</a><a href="/papers.html">Read the papers →</a></article>
+</div></section>
+<section><div class="eyebrow">Our evidence standard</div><h2>What have we actually shown?</h2>
+<p><strong>A benchmark</strong> records what happened on a defined set of examples. In <a href="/review-value.html">one 60-item test</a>, the model recognised only one of six unclear-authority cases. That result describes those items.</p>
+<p><strong>A simulation</strong> shows what follows from its assumptions. Our <a href="/evidence.html#thermal">thermal experiment</a> compares two ways of collecting information. A physical installation would need its own measurements.</p>
+<p><strong>A field claim</strong> needs observed outcomes and a credible comparison. Before saying an intervention helped, ask what would have happened without it. Track failures, delays and costs over the same period.</p>
+<hr><p>Rajesh Singh leads this independent research and teaching programme at MetaForgeX AI in Johannesburg, South Africa. The site shares working papers, experiments and reusable teaching tools for readers worldwide.</p>
+<a href="/index.html#contact">Contact the programme →</a></section></main>
+<script type="application/json" id="lesson-data">[{"correct": 66, "wrong": 37, "blocked": 17, "capacity": 0, "late": 0, "spend": 120}, {"correct": 52, "wrong": 10, "blocked": 17, "capacity": 34, "late": 7, "spend": 180}, {"correct": 21, "wrong": 3, "blocked": 17, "capacity": 73, "late": 6, "spend": 180}]</script><footer><p>ACE × NSDM · Independent research by Rajesh Singh · MetaForgeX AI · Johannesburg</p>
+<p><a href="/programme.html">Research programme</a> · <a href="/evidence.html">Experimental record</a> · <a href="/index.html#contact">Contact</a></p></footer></body></html>
