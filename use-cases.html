@@ -142,37 +142,30 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/main.js"></script>
 </head>
 <body>
 
-<header>
-  <nav class="nav">
-    <a class="brand" href="/index.html">
-      <span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt="" aria-hidden="true"></span>
-      <span>NSDM Institute</span>
-    </a>
-    <div class="links">
-      <a href="/index.html">Home</a>
-      <a href="/research.html">Research</a>
-      <a href="/papers.html">Papers</a>
-      <a href="/neurosymbolic-ai.html">Neuro-Symbolic AI</a>
-      <a href="/use-cases.html">Use Cases</a>
-      <a href="/verticals.html">Verticals</a>
-      <a href="/governance.html">Governance</a>
-      <a href="/action-states.html">Action States</a>
-      <a href="/tools.html">Tools</a>
-      <a class="contact-link" href="/index.html#contact">Contact</a>
-    </div>
-  </nav>
-</header>
+<a class="ri-skip" href="#main">Skip to content</a>
+<header><nav class="ri-nav" aria-label="Main">
+<a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
+<div class="ri-primary"><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div>
+<details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/action-states.html">Action states</a><a href="/governance.html">Governance</a><a href="/use-cases.html" aria-current="page">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
+</nav></header>
 
-<main>
+<main id="main">
 
 <section class="hero">
   <div class="eyebrow">Role-based use cases</div>
   <h1>How different people use NSDM to build more reliable AI.</h1>
   <p class="lead">The same benchmark data and theory support different decisions. This page translates NSDM into concrete workflows and outputs.</p>
 </section>
+<section id="practice" class="ri-practice"><div class="eyebrow">Pilot design · Operations</div><h2>Which exceptions deserve human review?</h2>
+<ol><li><strong>Define the queue.</strong> For a fictional reconciliation backlog, each unresolved item has an estimated avoidable loss and a review time. Reserve capacity for mandatory checks first.</li>
+<li><strong>Try a constrained choice.</strong> With 10 minutes left, A takes 6 minutes and saves 13 units. B and C each take 5 minutes and save 10. A has the highest saving per minute, yet B plus C save 20.</li>
+<li><strong>Test the recommendation.</strong> Enumerate feasible combinations on a small sample before trusting a ranking rule. Recalculate if delays change losses, two items share evidence or a deadline becomes mandatory.</li>
+</ol><a href="/verticals.html#practice">Transfer the method across industries →</a></section>
+
 <section>
   <div class="card">
     <div class="usecase-row"><strong>Researchers</strong><span>Classify failure cases, compare models near boundaries, test calibration, and publish reproducible benchmark findings.</span><span>Outputs: datasets, papers, benchmark cards, error analyses.</span></div>

@@ -142,37 +142,30 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/main.js"></script>
 </head>
 <body>
 
-<header>
-  <nav class="nav">
-    <a class="brand" href="/index.html">
-      <span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt="" aria-hidden="true"></span>
-      <span>NSDM Institute</span>
-    </a>
-    <div class="links">
-      <a href="/index.html">Home</a>
-      <a href="/research.html">Research</a>
-      <a href="/papers.html">Papers</a>
-      <a href="/neurosymbolic-ai.html">Neuro-Symbolic AI</a>
-      <a href="/use-cases.html">Use Cases</a>
-      <a href="/verticals.html">Verticals</a>
-      <a href="/governance.html">Governance</a>
-      <a href="/action-states.html">Action States</a>
-      <a href="/tools.html">Tools</a>
-      <a class="contact-link" href="/index.html#contact">Contact</a>
-    </div>
-  </nav>
-</header>
+<a class="ri-skip" href="#main">Skip to content</a>
+<header><nav class="ri-nav" aria-label="Main">
+<a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
+<div class="ri-primary"><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div>
+<details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/action-states.html" aria-current="page">Action states</a><a href="/governance.html">Governance</a><a href="/use-cases.html">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
+</nav></header>
 
-<main>
+<main id="main">
 
 <section class="hero">
   <div class="eyebrow">Action-state model</div>
   <h1>The system needs more than an answer button.</h1>
   <p class="lead">NSDM converts evidence and governance states into explicit actions. The objective is controlled behaviour at the boundary, not maximum response rate.</p>
 </section>
+<section id="practice" class="ri-practice"><div class="eyebrow">Routing exercise · Human intervention</div><h2>When should the machine hand over?</h2>
+<ol><li><strong>Clarify the request.</strong> “Release the order” lacks an order ID. Ask which order the operator means. Once identified, ask for any missing evidence separately.</li>
+<li><strong>Check authority.</strong> If two applicable release rules conflict, pause and route both versions to the policy owner. If the governing rule expressly forbids release, record the prohibition.</li>
+<li><strong>Make the handover actionable.</strong> Send the claim, supporting and conflicting records, deadline and exact question. Record who took responsibility. If no one responds, keep the case unresolved.</li>
+</ol><a href="/tools.html#cases">Try the evidence exercise →</a></section>
+
 <section>
   <div class="grid">
     <article class="card"><div class="tag">Action 01</div><h3>answer</h3><p>Provide the answer with appropriate evidence, assumptions, scope, and limitations.</p></article>

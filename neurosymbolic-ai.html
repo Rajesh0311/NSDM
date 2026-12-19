@@ -142,27 +142,17 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/main.js"></script>
 </head>
 <body>
-<header>
-  <nav class="nav">
-    <a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt="" aria-hidden="true"></span><span>NSDM Institute</span></a>
-    <div class="links">
-      <a href="/index.html">Home</a>
-      <a href="/research.html">Research</a>
-      <a href="/papers.html">Papers</a>
-      <a class="active" href="/neurosymbolic-ai.html">Neuro-Symbolic AI</a>
-      <a href="/use-cases.html">Use Cases</a>
-      <a href="/verticals.html">Verticals</a>
-      <a href="/governance.html">Governance</a>
-      <a href="/action-states.html">Action States</a>
-      <a href="/tools.html">Tools</a>
-      <a class="contact-link" href="/index.html#contact">Contact</a>
-    </div>
-  </nav>
-</header>
+<a class="ri-skip" href="#main">Skip to content</a>
+<header><nav class="ri-nav" aria-label="Main">
+<a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
+<div class="ri-primary"><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div>
+<details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html" aria-current="page">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/action-states.html">Action states</a><a href="/governance.html">Governance</a><a href="/use-cases.html">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
+</nav></header>
 
-<main>
+<main id="main">
 <section class="hero">
   <div class="eyebrow">Research foundation</div>
   <h1>Neuro-symbolic AI: from pattern recognition to reasoning—and from reasoning to <em>justified action.</em></h1>
@@ -174,6 +164,12 @@
     <a class="button secondary" href="/what-is-a-neurosymbolic-decision-machine.html">Read the NSDM definition</a>
   </div>
 </section>
+<section id="practice" class="ri-practice"><div class="eyebrow">Worked example · Rules and learned scores</div><h2>Test the rule that a model cannot overrule.</h2>
+<ol><li><strong>Learn a signal.</strong> A model flags a likely duplicate invoice at 0.97 similarity. Keep both source records and the reason for the match.</li>
+<li><strong>Apply a constraint.</strong> A test policy requires the same supplier identifier and invoice number before automatic merging. A missing identifier leaves a specific premise open. Request the record.</li>
+<li><strong>Run a counterexample.</strong> Hold similarity fixed and substitute a different verified supplier. The merge must stop. Log which condition failed, then test a valid pair to catch an always-blocking rule.</li>
+</ol><a href="/action-states.html#practice">Practise choosing the next action →</a></section>
+
 
 <section>
   <h2>The problem neuro-symbolic AI is trying to solve</h2>

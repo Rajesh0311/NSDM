@@ -142,33 +142,29 @@
   </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/assets/site.css">
+<script defer src="/assets/main.js"></script>
 </head>
 <body>
-<header>
-  <nav class="nav">
-    <a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt="" aria-hidden="true"></span><span>NSDM Institute</span></a>
-    <div class="links">
-      <a href="/index.html">Home</a>
-      <a href="/research.html">Research</a>
-      <a href="/papers.html">Papers</a>
-      <a href="/neurosymbolic-ai.html">Neuro-Symbolic AI</a>
-      <a href="/use-cases.html">Use Cases</a>
-      <a href="/verticals.html">Verticals</a>
-      <a class="active" href="/governance.html">Governance</a>
-      <a href="/action-states.html">Action States</a>
-      <a href="/tools.html">Tools</a>
-      <a class="contact-link" href="/index.html#contact">Contact</a>
-    </div>
-  </nav>
-</header>
+<a class="ri-skip" href="#main">Skip to content</a>
+<header><nav class="ri-nav" aria-label="Main">
+<a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
+<div class="ri-primary"><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div>
+<details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/action-states.html">Action states</a><a href="/governance.html" aria-current="page">Governance</a><a href="/use-cases.html">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
+</nav></header>
 
-<main>
+<main id="main">
 <section class="hero">
   <div class="eyebrow">Governance-state model · Updated 12 August 2026</div>
   <h1>Make authority, policy, operational role, and accountability machine-visible.</h1>
   <p class="lead">AI decisions are rarely governed by one policy or one institution. Legal rules, technical standards, payment rails, platform code, model inference, recommendation systems, learned environments and human authority may all shape the final outcome.</p>
   <p class="lead">NSDM evaluates the complete decision stack: which layer made the decisive choice, whether the system still performs the role that was approved, whether evidence and authority are sufficient, and whether the affected person can understand and contest the result. The first Workbench milestone now implements one narrow part of that stack: authenticated identity and Case-initiation authority are checked separately before tenant-scoped Case state is created.</p>
 </section>
+<section id="practice" class="ri-practice"><div class="eyebrow">Control design · Tabletop exercise</div><h2>Can a reviewer reverse a decision?</h2>
+<ol><li><strong>Assign responsibility.</strong> Use a fictional account suspension. Name the proposer, the authorised approver and a separate appeal reviewer. Specify the evidence each can access.</li>
+<li><strong>Challenge the control.</strong> Remove approval or change the governing rule while a case is queued. Verify execution is held until the current authority is established.</li>
+<li><strong>Rehearse an appeal.</strong> Introduce a corrected record. Trace who restored access, which downstream copies changed and how the affected person was informed. A recorded override alone does not demonstrate recovery.</li>
+</ol><a href="/tools.html#record">Document the control →</a></section>
+
 
 <section>
   <h2>Core governance states</h2>
@@ -191,7 +187,7 @@
 
 <section>
   <h2>2026 EU AI Act amendment: what changes for decision governance</h2>
-  <p class="section-lead">The 2026 amendment changes timelines, proportionality and several control details. It does not remove the need to prove what a system is doing, which rules apply, or whether safeguards work in practice.</p>
+  <p class="section-lead"><a href="https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng">EU AI Act · consolidated text, 27 July 2026</a>. This research example is dated. Check the applicable text and obtain qualified advice for a live deployment. The 2026 amendment changes timelines, proportionality and several control details. It does not remove the need to prove what a system is doing, which rules apply, or whether safeguards work in practice.</p>
   <div class="grid two">
     <article class="card"><div class="tag">Timelines</div><h3>Risk classification is now time-state dependent</h3><p>Annex III high-risk rules move to 2 December 2027 and Annex I product-integrated high-risk rules to 2 August 2028. NSDM therefore records the applicable timeline, transition state and whether a legacy deployment is operating under a temporary regime.</p></article>
     <article class="card"><div class="tag">Prohibited practices</div><h3>Foreseeable misuse becomes a control object</h3><p>Systems intended to generate or manipulate certain non-consensual intimate or child-abuse material are prohibited, including where reasonable and adequate safeguards against foreseeable misuse are absent.</p></article>

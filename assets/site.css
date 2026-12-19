@@ -774,3 +774,52 @@ h3,
 .log {border-bottom:1px solid var(--line);margin:12px 0}
 .log summary {cursor:pointer;font-weight:700;color:var(--teal-dark);padding:16px 0}
 .log p {max-width:78ch}
+
+/* Site directory and practical exercises */
+.ri-skip{position:fixed;left:12px;top:-150px;z-index:99;background:white;padding:12px}
+.ri-skip:focus{top:8px}
+.ri-nav,.ri-primary,.ri-jump{display:flex;align-items:center;gap:20px}
+.ri-nav{position:relative;max-width:var(--max);margin:auto;justify-content:space-between;padding:16px 24px;font-weight:650;font-size:15px}
+.ri-nav .brand{font-size:17px}
+.ri-nav a{color:var(--ink)}
+.ri-nav [aria-current]{color:var(--teal-dark);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--amber);text-decoration-thickness:3px}
+.ri-menu summary,.ri-jump a,.ri-lab button{cursor:pointer;background:var(--teal);color:white;border:none;border-radius:22px;font:inherit;font-weight:650;padding:9px 17px}
+.ri-menu summary:hover,.ri-lab button:hover{background:var(--teal-dark)}
+.ri-options{display:grid;grid-template-columns:repeat(3,1fr);position:absolute;right:16px;top:94%;width:min(710px,calc(100% - 32px));max-height:72vh;overflow:auto;background:white;border-radius:16px;border:1px solid var(--line);box-shadow:0 14px 50px #10232624;padding:20px;gap:16px}
+.ri-options a,.ri-options strong{display:block;padding:7px}
+.ri-options strong{color:var(--teal);border-bottom:1px solid var(--line)}
+.ri-practice,.ri-lab{padding-top:24px;padding-bottom:30px}
+.ri-practice h2,.ri-lab h2{font-size:clamp(26px,3vw,38px);max-width:36ch}
+.ri-practice ol{counter-reset:steps;list-style:none;padding:0;max-width:880px;margin:20px 0}
+.ri-practice li{position:relative;border-top:1px solid var(--line);padding:15px 0 15px 50px}
+.ri-practice li::before{counter-increment:steps;content:counter(steps,decimal-leading-zero);position:absolute;left:0;color:var(--teal);font-weight:750;font-variant-numeric:tabular-nums}
+.ri-practice a,.ri-tool a{font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.ri-practice .grid article{border-top:3px solid var(--teal);padding-top:12px}
+.ri-tools-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+.ri-tools-hero h1{font-size:clamp(36px,5vw,62px)}
+.ri-jump{flex-wrap:wrap;gap:8px;margin:22px 0}
+.ri-jump a{color:var(--teal-dark);border:1px solid var(--teal);background:transparent;font-size:14px}
+.ri-tool{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,3vw,34px);margin:24px 0;scroll-margin-top:12px}
+.ri-tool h3{font-size:clamp(24px,3vw,32px);line-height:1.18;margin:12px 0}
+.ri-tool p{max-width:78ch}
+.ri-tool form,.ri-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.ri-tool form{margin:22px 0;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
+.ri-fields{margin-bottom:18px;align-items:end}
+.ri-tool label{display:block;font-size:15px;font-weight:650}
+.ri-tool :is(input,select,textarea){display:block;border:1px solid #8d9fa0;border-radius:9px;padding:10px;margin-top:5px;font:400 16px/1.5 system-ui;color:var(--ink);background:#fcfdfc;width:100%;min-width:0}
+.ri-tool input:invalid{border-color:#ad4912}
+.ri-tool output{background:var(--teal-dark);color:white;display:grid;gap:8px;font-size:16px;font-variant-numeric:tabular-nums;border-radius:16px;padding:24px;overflow-wrap:anywhere}
+.ri-tool output strong{font-size:clamp(24px,2.2vw,32px);line-height:1.15}
+.ri-tool output span:first-of-type{padding-bottom:14px;border-bottom:1px solid #ffffff60}
+.ri-tool output.invalid{background:var(--amber-soft);color:#63360d}
+.ri-tool .log summary{min-height:44px}
+.ri-tool textarea{resize:vertical}
+#ri-record{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.ri-tool button{justify-self:start}
+@media(max-width:940px){.ri-primary{display:none}.ri-nav{padding:13px 16px;gap:8px}.ri-nav .brand{font-size:15px;gap:7px}.ri-menu summary{font-size:14px;padding:10px 12px}}
+@media(max-width:760px){.ri-tool form,#ri-record,.ri-tools-hero{grid-template-columns:minmax(0,1fr)}.ri-options{grid-template-columns:1fr 1fr}.ri-options a{padding:10px 4px}.ri-tools-hero{gap:12px}}
+@media(max-width:510px){.ri-options,.ri-fields{grid-template-columns:1fr}.ri-nav .mark{height:28px;width:28px}.ri-fields{gap:10px}.ri-tool output{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.ri-menu:not([open]) > .ri-options{display:none}
+.ri-options > div{min-width:0;overflow-wrap:anywhere}
+.home-hero figure.hero-visual{margin-inline:0}
