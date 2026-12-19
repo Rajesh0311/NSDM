@@ -895,3 +895,19 @@ h3,
 .q1{background:#00645c;border-radius:1px}
 .q0{border:1px solid #947049;border-radius:50%}
 @media(max-width:840px){.queue-grid,.study-pair{grid-template-columns:1fr}.matrix{max-width:360px}}
+.flow-frame{margin:0;padding:16px;background:#073d40;border-radius:22px}
+.flow-frame figcaption{color:#effbf8;font-size:15px;line-height:1.5;padding:0 6px 6px}
+.ribbons{width:100%;display:block;height:auto}
+.case-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(14px,1.6vw,18px);overflow-wrap:anywhere}
+.case-table td,.case-table th{padding:12px 6px;text-align:left;border-bottom:1px solid #aecbc4;line-height:1.35}
+.case-table th:first-child{width:31%}
+.case-table thead th:nth-child(2){width:24%}
+.case-table tbody tr:first-child{background:#fce8bf}
+#review-policy fieldset{border:0;padding:0;margin:20px 0;min-width:0}
+#review-policy legend{font-weight:700;margin-bottom:12px}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.picks label{display:flex;align-items:center;padding:15px;background:#e4f1ec;border-radius:10px;gap:10px;cursor:pointer}
+.picks label:has(:checked){background:#064948;color:white}
+#review-policy .picks input{width:20px;height:20px;accent-color:#137975;margin:0}
+#review-output{margin:24px 0}
+@media(max-width:550px){.flow-frame{padding:6px}.case-table td,.case-table th{padding:10px 3px}}

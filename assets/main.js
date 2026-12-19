@@ -313,3 +313,39 @@ document.getElementById('ri-download')?.addEventListener('click', e => {
   const failed=samples.filter(r=>r.failed);
   $('weighted').textContent='Raw sample · '+num(100*failed.length/samples.length)+'% failed. Weighted estimate · '+num(100*estimate(failed)/estimate(samples))+'%. Full ledger · '+num(100*data.telemetry.filter(r=>r.failed).length/data.telemetry.length)+'%.';
 })();
+
+// Review value uses the released aggregate matrix only.
+(() => {
+  const form = document.getElementById('review-policy');
+  if (!form) return;
+  const {keys,matrix} = JSON.parse(document.getElementById('review-counts').textContent);
+  const output = document.getElementById('review-output');
+  const fmt = x => x.toLocaleString('en-US',{maximumFractionDigits:4});
+  function draw() {
+    if (!form.checkValidity()) {
+      output.textContent='Complete every cost and percentage within the allowed range. Rates must be between 0 and 100%.';
+      return;
+    }
+    const get = k => form.elements.namedItem(k).valueAsNumber;
+    const groups = new Set(Array.from(form.querySelectorAll(':checked'),el=>el.value));
+    let total=0, reached=0, risk=0, correctRisk=0, base=0;
+    matrix.forEach((row,i)=>row.forEach((count,j)=>{
+      const loss=count*get(i===0?'authority':'loss');
+      if(i!==j) base+=loss;
+      if(!groups.has(keys[j])) return;
+      total+=count;
+      if(i!==j){reached+=count;risk+=loss;} else correctRisk+=loss;
+    }));
+    const avoided=risk*get('fix')/100, introduced=correctRisk*get('spoil')/100;
+    const benefit=avoided-introduced, fee=total*get('price'), saving=benefit-fee;
+    const limit=!total?'No reviews selected':benefit<0?'Even free review increases expected loss':'Break-even fee per review · '+fmt(benefit/total);
+    const amount = Math.abs(saving)<1e-9?'Break-even':saving>0?'Expected saving · '+fmt(saving):'Expected extra loss · '+fmt(-saving);
+    output.innerHTML='<strong>'+amount+' units</strong><p>'+total+' reviewed · '+reached+' of 14 errors reached · '+(total-reached)+' correct labels exposed to review</p>'+
+    '<p>Expected loss without review · '+fmt(base)+'<br>Expected loss under this rule · '+fmt(base-saving)+'</p>'+
+    '<p>Loss avoided · '+fmt(avoided)+'<br>New errors cost · '+fmt(introduced)+'<br>Review fees · '+fmt(fee)+'</p><b>'+limit+'</b>';
+    if(Math.abs(saving)<1e-9) output.firstElementChild.textContent=total?'Break-even':'No review · baseline';
+  }
+  form.addEventListener('input',draw);
+  form.addEventListener('reset',()=>requestAnimationFrame(draw));
+  draw();
+})();
