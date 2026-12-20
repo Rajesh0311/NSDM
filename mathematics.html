@@ -6,7 +6,7 @@
 <meta property="og:description" content="Learn how to evaluate AI decisions, test their reliability and calculate what better evidence, human review and computation are worth."><meta property="og:url" content="https://neuro-symbolic-decisions.co.za/mathematics.html">
 <meta property="og:image" content="https://neuro-symbolic-decisions.co.za/assets/universe_reliable_intelligence.webp">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/assets/site.css?v=20261220d"><script defer src="/assets/main.js?v=20261220d"></script>
+<link rel="stylesheet" href="/assets/site.css?v=20261220e"><script defer src="/assets/main.js?v=20261220d"></script>
 </head><body><a class="ri-skip" href="#main">Skip to content</a>
 <header><nav class="ri-nav" aria-label="Main">
 <a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
@@ -37,8 +37,16 @@
 </section>
 <section id="kernel">
 <div class="eyebrow">02 / GPU engineering · Roofline model</div><h2>Where does more compute stop helping?</h2>
+<div class="math-scene">
+<figure>
+<img src="/assets/scene_02_roof_of_the_machine.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Blue channels rise across a tiled processor and meet a flat gold surface.">
+<figcaption><strong>The roof of the machine</strong>The blue slope represents the bandwidth limit. The gold plateau marks peak compute. Set bandwidth to 2 TB/s and find where the two meet.</figcaption>
+</figure>
+<div>
 <div class="eq">I = F / Q<br>P ≤ min(P<sub>peak</sub>, B × I)</div>
 <p>Divide floating-point operations F by bytes Q transferred across the chosen memory interface. This gives arithmetic intensity I. Bandwidth B limits the rate at which data can feed the chip. Here the compute ceiling is 60 TFLOP/s.</p>
+</div>
+</div>
 <div class="tile split"><div>
 <label>Intensity · <output id="iv">10</output> FLOP/byte<input id="intensity" type="range" min="1" max="120" value="10"></label>
 <label>Bandwidth · <output id="bv">2</output> TB/s<input id="band" type="range" min="0.5" max="4" step="0.5" value="2"></label>
@@ -47,11 +55,19 @@
 </section>
 <section id="evidence">
 <div class="eyebrow">03 / Decision science · Sample information</div><h2>When is a second look worth buying?</h2>
+<div class="math-scene">
+<figure>
+<img src="/assets/scene_03_price_of_a_second_look.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Blue and amber inspection beams meet on the rim of a metal ring beneath a robotic hand.">
+<figcaption><strong>The price of a second look</strong>Would another reading change whether you release the ring? Compare a 10% defect probability with 1% while keeping the test price at R2.</figcaption>
+</figure>
+<div>
 <p>Releasing a defective part loses R90. Holding a good part loses R10. Correct decisions have zero loss. With defect probability p, release costs 90p in expectation and hold costs 10(1 − p). They tie at 10%. Assume both actions are authorised for this calculation.</p>
 <div class="eq">R(p) = min(90p, 10(1 − p))<br>EVSI = R(p) − ∑<sub>x</sub> Pr(x) R(p<sub>x</sub>)</div>
 <p>A second test detects 90% of defects and clears 90% of good parts, conditional on the first reading. For each result x, update the probability with Bayes’ rule and choose the lower-loss action again. EVSI is the expected loss avoided before paying for the test.</p>
 <details><summary>Derive the two posterior probabilities</summary>
 <p>Let q = 0.9p + 0.1(1 − p) be the chance of a positive reading. Then p₊ = 0.9p / q and p₋ = 0.1p / (1 − q). The expected loss after observing the test is qR(p₊) + (1 − q)R(p₋). If both readings lead to the same optimal action, information has zero decision value here.</p></details>
+</div>
+</div>
 <div class="tile split"><div>
 <label>Defect probability · <output id="pv">10</output>%<input id="prior" type="range" min="0" max="100" value="10"></label>
 <label>Test including delay · R<output id="cv">2</output><input id="fee" type="range" min="0" max="10" step="0.1" value="2"></label>
