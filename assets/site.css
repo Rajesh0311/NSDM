@@ -816,7 +816,7 @@ h3,
 .ri-tool textarea{resize:vertical}
 #ri-record{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
 .ri-tool button{justify-self:start}
-@media(max-width:940px){.ri-primary{display:none}.ri-nav{padding:13px 16px;gap:8px}.ri-nav .brand{font-size:15px;gap:7px}.ri-menu summary{font-size:14px;padding:10px 12px}}
+@media(max-width:1000px){.ri-nav{padding:10px 16px;gap:8px}.ri-nav .brand{font-size:15px;gap:7px}.ri-menu summary{font-size:14px;padding:10px 12px}}
 @media(max-width:760px){.ri-tool form,#ri-record,.ri-tools-hero{grid-template-columns:minmax(0,1fr)}.ri-options{grid-template-columns:1fr 1fr}.ri-options a{padding:10px 4px}.ri-tools-hero{gap:12px}}
 @media(max-width:510px){.ri-options,.ri-fields{grid-template-columns:1fr}.ri-nav .mark{height:28px;width:28px}.ri-fields{gap:10px}.ri-tool output{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -987,7 +987,27 @@ body .manuscript pre{white-space:pre-wrap;overflow-wrap:anywhere}
 #lesson-choice label:has(:checked){background:var(--teal-dark);color:white}
 #lesson-choice input{width:18px;height:18px;margin:0;accent-color:#007b76}
 @media(max-width:740px){.source-pair,.guide-paths{grid-template-columns:1fr}.book-example{padding:14px}.read-index a{padding:10px 0}}
-@media(min-width:941px) and (max-width:1040px){.ri-primary{gap:12px;font-size:14px}}
+/* Keep the Atlas one tap away even when the full navigation collapses. */
+.ri-primary a,.ri-menu summary{white-space:nowrap}
+.ri-primary a{padding-block:9px}
+@media(min-width:1001px) and (max-width:1119px){
+  .ri-nav{padding-inline:16px;gap:12px}
+  .ri-primary{gap:12px;font-size:14px}
+}
+@media(max-width:1000px){
+  .ri-primary a:not([href="/evidence.html"],[href="/mathematics.html"],[href="/tools.html"]){display:none}
+}
+@media(max-width:700px){
+  html{scroll-padding-top:116px}
+  .ri-nav{flex-wrap:wrap;padding:8px 14px 2px;row-gap:5px}
+  .ri-primary{order:3;width:100%;justify-content:space-evenly;gap:8px;border-top:1px solid var(--line);font-size:clamp(13px,3.8vw,15px)}
+  .ri-primary a{display:flex;align-items:center;min-height:44px}
+  .ri-options{max-height:min(72vh,calc(100dvh - 120px))}
+}
+@media(max-width:359px){
+  .ri-nav{padding-inline:9px}
+  .ri-primary{gap:6px;font-size:13px}
+}
 
 /* Decision tools */
 .kit{max-width:1120px;margin:auto;padding-block:28px}
