@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-ZA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics of reliable intelligence | ACE × NSDM</title><meta name="description" content="Learn how to evaluate AI decisions, test their reliability and calculate what better evidence, human review and computation are worth.">
+<link rel="canonical" href="https://neuro-symbolic-decisions.co.za/mathematics.html"><meta property="og:title" content="Mathematics of reliable intelligence | ACE × NSDM">
+<meta property="og:description" content="Learn how to evaluate AI decisions, test their reliability and calculate what better evidence, human review and computation are worth."><meta property="og:url" content="https://neuro-symbolic-decisions.co.za/mathematics.html">
+<meta property="og:image" content="https://neuro-symbolic-decisions.co.za/assets/universe_reliable_intelligence.webp">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/site.css?v=20261220d"><script defer src="/assets/main.js?v=20261220d"></script>
+</head><body><a class="ri-skip" href="#main">Skip to content</a>
+<header><nav class="ri-nav" aria-label="Main">
+<a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
+<div class="ri-primary"><a href="/index.html">Home</a><a href="/about.html">About</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div>
+<details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/about.html">About &amp; how to start</a><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/mathematics.html">Mathematics</a><a href="/reading-room.html">Reading room</a><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/review-value.html">Review value</a><a href="/field-lab.html">Field lab</a><a href="/action-states.html">Action states</a><a href="/governance.html">Governance</a><a href="/use-cases.html">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
+</nav></header>
+<main id="main" class="studio maths">
+<section class="hero">
+<div class="eyebrow">ACE × NSDM &nbsp; / &nbsp; Mathematical atlas</div>
+<h1>What is a better decision <em>worth?</em></h1>
+<p class="lead">A camera flags a component. Should the line release it, hold it or pay for another inspection? Follow the part from the GPU to the robot and back to the quality engineer.</p>
+<p>All figures are illustrative. Prices are in South African rand. Change the assumptions in the two plots, then check which decisions the plant actually permits.</p>
+<nav class="orbit-key" aria-label="Eight questions"><a href="#energy">1 · Energy</a>
+<a href="#kernel">2 · GPU kernels</a>
+<a href="#evidence">3 · Evidence</a>
+<a href="#gate">4 · Authority</a>
+<a href="#agents">5 · Agents</a>
+<a href="#action">6 · Physical action</a>
+<a href="#value">7 · Value</a>
+<a href="#impact">8 · Outcomes</a>
+</nav>
+</section>
+<section id="energy">
+<div class="eyebrow">01 / Energy</div><h2>What did the inspection consume?</h2>
+<div class="eq">E<sub>batch</sub> = ∫₀ᵀ P(t) dt &nbsp; · &nbsp; e = E<sub>batch</sub> / n</div>
+<p>Integrate power in watts over seconds to get joules. At 250 W averaged over 4 seconds, 100 inspections share 1,000 J, or 10 J each. Divide joules by 3,600,000 to get kWh. Multiply by the energy tariff for the electricity charge.</p>
+<p>Record whether the meter covers the GPU, server or facility. Compare identical batches and quality targets. A GPU reading leaves cooling and host power unmeasured.</p>
+</section>
+<section id="kernel">
+<div class="eyebrow">02 / GPU engineering · Roofline model</div><h2>Where does more compute stop helping?</h2>
+<div class="eq">I = F / Q<br>P ≤ min(P<sub>peak</sub>, B × I)</div>
+<p>Divide floating-point operations F by bytes Q transferred across the chosen memory interface. This gives arithmetic intensity I. Bandwidth B limits the rate at which data can feed the chip. Here the compute ceiling is 60 TFLOP/s.</p>
+<div class="tile split"><div>
+<label>Intensity · <output id="iv">10</output> FLOP/byte<input id="intensity" type="range" min="1" max="120" value="10"></label>
+<label>Bandwidth · <output id="bv">2</output> TB/s<input id="band" type="range" min="0.5" max="4" step="0.5" value="2"></label>
+<p id="rate" aria-live="polite"></p></div><div id="roof"></div></div>
+<p>Try 40 FLOP/byte at 2 TB/s. More bandwidth now leaves the upper bound unchanged. Time the actual kernel and inspect transfers, precision and occupancy before claiming a speedup. <a href="https://amcr.lbl.gov/departments/computer-science-department/ppan/roofline-performance-model/">Berkeley Lab’s Roofline guide ↗</a></p>
+</section>
+<section id="evidence">
+<div class="eyebrow">03 / Decision science · Sample information</div><h2>When is a second look worth buying?</h2>
+<p>Releasing a defective part loses R90. Holding a good part loses R10. Correct decisions have zero loss. With defect probability p, release costs 90p in expectation and hold costs 10(1 − p). They tie at 10%. Assume both actions are authorised for this calculation.</p>
+<div class="eq">R(p) = min(90p, 10(1 − p))<br>EVSI = R(p) − ∑<sub>x</sub> Pr(x) R(p<sub>x</sub>)</div>
+<p>A second test detects 90% of defects and clears 90% of good parts, conditional on the first reading. For each result x, update the probability with Bayes’ rule and choose the lower-loss action again. EVSI is the expected loss avoided before paying for the test.</p>
+<details><summary>Derive the two posterior probabilities</summary>
+<p>Let q = 0.9p + 0.1(1 − p) be the chance of a positive reading. Then p₊ = 0.9p / q and p₋ = 0.1p / (1 − q). The expected loss after observing the test is qR(p₊) + (1 − q)R(p₋). If both readings lead to the same optimal action, information has zero decision value here.</p></details>
+<div class="tile split"><div>
+<label>Defect probability · <output id="pv">10</output>%<input id="prior" type="range" min="0" max="100" value="10"></label>
+<label>Test including delay · R<output id="cv">2</output><input id="fee" type="range" min="0" max="10" step="0.1" value="2"></label>
+<p id="worth" aria-live="polite"></p></div><div id="evsi"></div></div>
+<p>At 10%, the initial risk is R9. After testing it falls to R1.80 on average. Paying R2 leaves R5.20 expected savings per part. Recheck test accuracy on flagged parts before using this estimate. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8409486/">Read the general loss-based derivation ↗</a></p>
+</section>
+<section id="gate">
+<div class="eyebrow">04 / NSDM · Proposed decision rule</div><h2>Which actions can enter the calculation?</h2>
+<div class="eq">𝒜(D) = {a ∈ A ∣ evidence(a) ∧ authority(a) ∧ safe(a)}<br>π* ∈ arg min<sub>π ∈ Π</sub> 𝔼[L + C]</div>
+<p>In this example the decision record D contains evidence E, rules R, plant context C<sub>state</sub>, candidate actions A, consequences K, governance status G, possible outcomes Ω, budget and deadline. The ∧ symbol means every check must pass.</p>
+<details><summary>Write the policy constraints explicitly</summary>
+<div class="eq">Dₜ = (Eₜ, Rₜ, Cₜ, Aₜ, Kₜ, Gₜ, Ωₜ, Bₜ, Tₜ)<br>π(Dₜ) ∈ 𝒜(Dₜ)<br>costₜ ≤ Bₜ &nbsp; · &nbsp; latencyₜ ≤ Tₜ<br>Pr(harm ∣ Dₜ, π) ≤ ε</div>
+<p>Here t indexes the decision, B is remaining budget, T is time available and ε is a predeclared risk limit. Cₜ is context. The cost term in the objective is separate. A probability estimate alone cannot establish compliance. For example, under independent trials with constant risk, zero failures in n trials gives a one-sided 95% upper confidence bound of 1 − 0.05<sup>1/n</sup>. At n = 100 the bound is still about 2.95%. Repeated observations of the same fault can invalidate independence.</p></details>
+<p>Π contains policies that choose permitted actions in each state and meet the budget, deadline and critical-risk limits. L is outcome loss and C is operating cost in the same units. If no action qualifies, block automatic execution and invoke the plant’s approved fallback. A low expected cost cannot grant authority.</p>
+<a href="/action-states.html">Inspect the action states →</a></section>
+<section id="agents"><div class="eyebrow">05 / Agent coordination</div><h2>Can the checks finish in time?</h2>
+<div class="eq">T ≥ max<sub>path p</sub> ∑<sub>i ∈ p</sub> tᵢ</div>
+<p>A 12 ms image pass starts two independent checks taking 8 and 15 ms. A 5 ms arbiter waits for both. With immediate parallel execution the critical path takes 12 + 15 + 5 = 32 ms. Serial work takes 40 ms. A 35 ms deadline leaves only 3 ms for queuing and communication.</p>
+<p>Trace each handoff and measure the fraction of complete decisions missing the deadline. Two agents using the same camera can repeat the same mistake.</p></section>
+<section id="action"><div class="eyebrow">06 / Embodied intelligence</div><h2>Can the robot still stop?</h2>
+<div class="eq">d<sub>model</sub> = vτ + v² / (2a)</div>
+<p>In a simplified one-dimensional simulation the mechanism travels at speed v during response delay τ, then brakes at constant deceleration magnitude a. At 1 m/s, 0.1 s and 2 m/s², the model gives 0.35 m. Another 50 ms adds 5 cm.</p>
+<p>This classroom model omits load variation, sensor error and actuator faults. It cannot establish a safe separation distance or authorise motion. Keep independent protective controls in force.</p></section>
+<section id="value"><div class="eyebrow">07 / Intelligence economics</div><h2>Did the workflow earn its cost?</h2>
+<div class="eq">ΔV = 𝔼[L₀ − L₁] − 𝔼[C₁ − C₀]<br>Cost per verified decision = ∑ Cᵢ / N<sub>verified</sub></div>
+<p>Compare the baseline (0) and proposed workflow (1) on equivalent cases. Include compute, data, review, verification and delay once each. Add electricity only if separately billed. Keep losses from wrong decisions in L.</p>
+<p>If 100 inspections cost R200 and 80 decisions are independently verified as justified, each verified decision carries R2.50 of spend. The other 20 still consume resources. With no verified decisions the ratio is undefined. Report coverage and harmful errors alongside it.</p>
+<a href="/review-value.html">Compare human review strategies →</a></section>
+<section id="impact"><div class="eyebrow">08 / Causal inference</div><h2>What would have happened without the change?</h2>
+<div class="eq">Y = L + C &nbsp; · &nbsp; ΔV = 𝔼[Y(0) − Y(1)]</div>
+<p>Each part follows one workflow. Its outcome under the other workflow is unobserved. In a controlled replay with independently labelled parts, randomly assign eligible cases to baseline or extra inspection. Keep mandatory checks identical. Estimate savings by subtracting the treatment mean cost from the baseline mean.</p>
+<details><summary>Estimate the effect and its uncertainty</summary>
+<div class="eq">ΔV̂ = Ȳ₀ − Ȳ₁<br>SE = √(s₀² / n₀ + s₁² / n₁)</div>
+<p>For two independent groups, use sample variances s² and counts n. Suppose both groups have 100 cases, standard deviations R6 and R8, and mean costs R12 and R10. The estimated saving is R2 with standard error R1. A large-sample 95% interval is roughly R0.04 to R3.96. For paired replay, compute the standard error of within-part differences instead.</p></details>
+<p>Predefine the error limit, sample size and outcome window. Report uncertainty, missing outcomes and false releases by group. If a shared queue changes other parts’ waiting times, randomise independent production blocks and analyse at that level. Replay alone cannot prove a change in live plant outcomes.</p>
+<a class="button" href="/field-lab.html">Try the field lab</a> <a href="/index.html#atlas">Back to the visual atlas</a></section>
+</main></body></html>

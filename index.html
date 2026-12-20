@@ -121,7 +121,7 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/assets/site.css?v=20261220b">
+  <link rel="stylesheet" href="/assets/site.css?v=20261220d">
   <style>
     .home-hero {
       max-width: var(--max);
@@ -307,7 +307,7 @@
 
     .home-visual-lab .visual-card figcaption {
       width: 100%;
-      max-width: 88ch;
+      max-width: none;
       padding: 14px 6px 3px;
       font-size: 14px;
       line-height: 1.6;
@@ -438,7 +438,7 @@
       }
     }
   </style>
-<script defer src="/assets/main.js?v=20261220b"></script>
+<script defer src="/assets/main.js?v=20261220d"></script>
 </head>
 <body>
 
@@ -446,7 +446,7 @@
 <header><nav class="ri-nav" aria-label="Main">
 <a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
 <div class="ri-primary"><a href="/index.html" aria-current="page">Home</a><a href="/about.html">About</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div>
-<details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/about.html">About &amp; how to start</a><a href="/index.html" aria-current="page">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/reading-room.html">Reading room</a><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/review-value.html">Review value</a><a href="/field-lab.html">Field lab</a><a href="/action-states.html">Action states</a><a href="/governance.html">Governance</a><a href="/use-cases.html">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
+<details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/about.html">About &amp; how to start</a><a href="/index.html" aria-current="page">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/mathematics.html">Mathematics</a><a href="/reading-room.html">Reading room</a><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/review-value.html">Review value</a><a href="/field-lab.html">Field lab</a><a href="/action-states.html">Action states</a><a href="/governance.html">Governance</a><a href="/use-cases.html">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
 </nav></header>
 
 <main id="main">
@@ -463,23 +463,8 @@
         <a class="button secondary" href="/about.html">About &amp; how to start</a>
       </div>
     </div>
-    <figure class="visual-card hero-visual">      <picture>
-        <source
-          media="(max-width: 620px)"
-          srcset="/assets/nsdm-hero-boundary-mobile-1500.webp"
-          width="1500"
-          height="2000"
-        >
-        <img
-          src="/assets/nsdm-hero-boundary-1600.webp"
-          width="1600"
-          height="2000"
-          fetchpriority="high"
-          decoding="async"
-          alt="NSDM evidence and governance states evaluated at a justification boundary before admissible action"
-        >
-      </picture>
-      <figcaption>The model may be capable of answering, recommending or acting. NSDM determines whether it is justified and permitted to do so.</figcaption>
+    <figure class="visual-card hero-visual"><img src="/assets/intelligence_crucible.webp" width="1649" height="2048" fetchpriority="high" alt="A stream rises from a processor through a luminous funnel towards an android’s open hand.">
+      <figcaption><b>The intelligence crucible.</b> Read from the chip upwards. Computation produces a candidate answer. Evidence and authority determine whether the android may act. <a href="/mathematics.html">Explore the maths behind the decision →</a></figcaption>
     </figure>
   </div>
 </section>
@@ -532,23 +517,37 @@
   </div>
 </section>
 
-<section class="home-visual-lab">
+<section id="atlas" class="home-visual-lab">
   <div class="home-visual-lab-copy">
-    <div class="eyebrow">Computational experimentation and visual evidence</div>
-    <h2>Making machine decisions visible.</h2>
-    <p class="section-lead">NSDM uses Python, MATLAB, Wolfram, computer vision, symbolic computation, simulation and animated diagnostics to reveal what a model learned, where its decision boundary lies, how uncertainty changes, and why a proposed action passes or fails its evidence and governance checks.</p>
+    <div class="eyebrow">Visual atlas · ACE × NSDM</div>
+    <h2>What happens between power and action?</h2>
+    <p class="section-lead">Follow one factory inspection from the energy it consumes to the outcome a human can verify. Choose a number to explore its equation.</p>
   </div>
   <figure class="visual-card visual-wide">
-    <img
-      src="/assets/nsdm-decision-boundary-publication-2400.webp"
-      width="2400"
-      height="1600"
-      loading="lazy"
-      decoding="async"
-      alt="NSDM evidence, governance and consequence states routing through a justification boundary to admissible or non-admissible actions"
-    >
-    <figcaption>Visualisations are treated as research artefacts, not decoration. Each graph, animation, scene model or symbolic derivation must connect to an experiment, a dataset, a model version and a claim boundary—showing what is measured, what is inferred and what the result does not prove.</figcaption>
+    <div class="orbit-map">
+      <img src="/assets/universe_reliable_intelligence.webp" width="2048" height="1365" loading="lazy" alt="A power station and GPU feed a field of light. A network of agents connects it to a robot, a human hand and a factory.">
+      <a href="/mathematics.html#energy" style="left:10%;top:43%" aria-label="1 · Energy">1</a>
+<a href="/mathematics.html#kernel" style="left:26%;top:50%" aria-label="2 · GPU kernels">2</a>
+<a href="/mathematics.html#evidence" style="left:43%;top:39%" aria-label="3 · Evidence">3</a>
+<a href="/mathematics.html#gate" style="left:51%;top:56%" aria-label="4 · Authority">4</a>
+<a href="/mathematics.html#agents" style="left:70%;top:36%" aria-label="5 · Agents">5</a>
+<a href="/mathematics.html#action" style="left:87%;top:49%" aria-label="6 · Physical action">6</a>
+<a href="/mathematics.html#value" style="left:54%;top:81%" aria-label="7 · Value">7</a>
+<a href="/mathematics.html#impact" style="left:78%;top:67%" aria-label="8 · Outcomes">8</a>
+</div>
+    <figcaption><strong>The universe of reliable intelligence.</strong> Gold traces resources spent, blue follows computation and the handover represents responsibility. This illustration maps research questions. The numerical examples are simulations.
+    <nav class="orbit-key" aria-label="Mathematics by topic"><a href="/mathematics.html#energy">1 · Energy</a>
+<a href="/mathematics.html#kernel">2 · GPU kernels</a>
+<a href="/mathematics.html#evidence">3 · Evidence</a>
+<a href="/mathematics.html#gate">4 · Authority</a>
+<a href="/mathematics.html#agents">5 · Agents</a>
+<a href="/mathematics.html#action">6 · Physical action</a>
+<a href="/mathematics.html#value">7 · Value</a>
+<a href="/mathematics.html#impact">8 · Outcomes</a>
+</nav></figcaption>
   </figure>
+  <details class="orbit-archive"><summary>Original justification boundary diagrams</summary>
+  <p>Follow a claim from evidence through governance to a permitted action, a request for clarification or a refusal. Open the <a href="/assets/nsdm-hero-boundary-1600.webp">portrait diagram</a> or the <a href="/assets/nsdm-decision-boundary-publication-2400.webp">full routing diagram</a>.</p></details>
 </section>
 
 <section>
@@ -556,7 +555,7 @@
     <div class="eyebrow">Working mathematical frame</div>
     <h2>Capability is not the same as admissibility.</h2>
     <div class="formula-visual">
-      <div class="formula-main"><strong>Justified(A)</strong> is true only when <strong>E + R + C + K</strong> are sufficient for the action.</div>
+      <div class="formula-main"><strong>Justified(A)</strong> is true only when <strong>E, R, C and K</strong> are sufficient for the action.</div>
       <div class="formula-caption">The greater the consequence of error, the stronger the evidence, control, and escalation requirements.</div>
     </div>
     <div class="formula-key">

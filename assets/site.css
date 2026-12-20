@@ -1041,3 +1041,23 @@ body .manuscript pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .kit-nav a{overflow-wrap:break-word}
 .kit-nav a:focus-visible,.kit button:focus-visible,.kit :is(input,select):focus-visible{outline:3px solid #b37316;outline-offset:3px}
 @media(max-width:420px){.kit-nav{grid-template-columns:minmax(0,1fr)}.kit-nav a{display:flex}.kit-nav a span{margin-bottom:0}}
+
+/* Reliable intelligence atlas */
+.orbit-map{position:relative}
+.orbit-map a{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#051931;color:white;border:2px solid #ffcd84;box-shadow:0 0 0 5px #0b254566;font:bold 17px system-ui;text-decoration:none}
+.orbit-map a:is(:hover,:focus-visible){background:#ffcd84;color:#051931}
+.orbit-key{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,202px),1fr));gap:8px;margin-top:18px}
+.orbit-key a{display:block;font:650 15px/1.35 system-ui;color:#004b50;background:#e6f2f0;padding:13px;border-radius:10px;text-decoration:none}
+.orbit-key a:is(:hover,:focus-visible){background:#004b50;color:white}
+.orbit-archive{margin-top:18px}
+.orbit-archive summary,.maths summary{cursor:pointer;font-weight:700;color:#004b50}
+.maths section{padding-block:32px;border-bottom:1px solid var(--line)}
+.maths .eq{background:#071c30;color:#ffe1af;font:clamp(19px,2.3vw,28px)/1.65 Georgia,serif;padding:clamp(16px,3vw,30px);border-radius:16px;margin-block:20px;overflow-wrap:normal}
+.maths .eq sub{font-size:.65em}
+.maths svg{width:100%;display:block}
+.maths input[type=range]{accent-color:var(--teal);padding:0;height:32px;margin:6px 0 12px}
+.maths .tile>*{min-width:0}
+.maths .tile p{margin:0}
+@media(max-width:760px){.orbit-map a{display:none}.maths .tile.split{grid-template-columns:1fr;gap:16px}}
+@media(min-width:960px){.orbit-key{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:560px) and (max-width:959px){.orbit-key{grid-template-columns:repeat(2,minmax(0,1fr))}}

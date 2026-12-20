@@ -575,3 +575,43 @@ for (const table of document.querySelectorAll('table.result-table')) {
   }
   openHash();
 })();
+
+// Two illustrative models. Recompute each curve and its selected operating point together.
+(() => {
+  const byId = id => document.getElementById(id);
+  if (!byId('evsi')) return;
+  function plot(id, title, axis, maxX, maxY, f, point, rule) {
+    const x = v => 36 + 300*v/maxX, y = v => 178 - 137*v/maxY;
+    const curve = Array.from({length:301}, (_,i) => (36+i)+','+y(f(maxX*i/300))).join(' ');
+    byId(id).innerHTML = `<svg viewBox="0 0 360 230" role="img" aria-label="${title} against ${axis}. Selected values are given alongside.">
+      <rect width="360" height="230" fill="#071c30" rx="14"/>
+      <g font-family="system-ui" font-size="13" fill="white">
+      <text x="16" y="23">${title}</text>
+      ${[0,.5,1].map(t=>`<path stroke="#455766" d="M36 ${y(maxY*t)}h300"/>
+      <text x="28" y="${y(maxY*t)+4}" text-anchor="end">${t*maxY}</text>
+      <text x="${x(maxX*t)}" y="197" text-anchor="middle">${t*maxX}</text>`).join('')}
+      <text x="186" y="218" text-anchor="middle">${axis}</text></g>
+      <path stroke="#ffc771" stroke-width="2" stroke-dasharray="5 4" d="${rule}"/>
+      <polyline points="${curve}" fill="none" stroke="#6ce5db" stroke-width="3"/>
+      <circle cx="${x(point)}" cy="${y(f(point))}" r="6" fill="#ffcd84" stroke="#071c30" stroke-width="2"/></svg>`;
+  }
+  const risk = p => Math.min(90*p,10*(1-p));
+  function gain(percent) {
+    const p=percent/100, q=.9*p+.1*(1-p);
+    return Math.max(0,risk(p)-q*risk(.9*p/q)-(1-q)*risk(.1*p/(1-q)));
+  }
+  function update() {
+    const [i,b,p,c]=['intensity','band','prior','fee'].map((key,j)=>{
+      const v=byId(key).valueAsNumber;
+      byId(['iv','bv','pv','cv'][j]).value=v;
+      return v;
+    });
+    const ridge=60/b, g=gain(p), net=g-c;
+    byId('rate').textContent='Upper bound of '+Math.min(60,b*i)+' TFLOP/s. '+(i===ridge?'At the crossover.':i<ridge?'Memory bandwidth limits throughput.':'Compute limits throughput.')+' The dashed line marks '+Number(ridge.toFixed(2))+' FLOP/byte.';
+    plot('roof','Throughput ceiling (TFLOP/s)','Intensity (FLOP/byte)',120,60,t=>Math.min(60,b*t),i,'M'+(36+300*ridge/120)+' 41v137');
+    byId('worth').textContent='Information value R'+g.toFixed(2)+'. '+(Math.abs(net)<1e-8?'Break-even.':net>0?'Test saves R'+net.toFixed(2)+' per part.':'Skip the optional test. It adds R'+(-net).toFixed(2)+' per part.')+' The dashed line shows test cost.';
+    plot('evsi','Information value (rand per part)','Defect probability (%)',100,10,gain,p,'M36 '+(178-137*c/10)+'h300');
+  }
+  document.querySelectorAll('.maths input').forEach(el=>el.addEventListener('input',update));
+  update();
+})();
