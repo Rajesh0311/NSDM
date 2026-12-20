@@ -1,0 +1,51 @@
+start_day,finish_hours,title_hours,baseline,after_title_lookup,additional_supported_plan
+0,24,48,"Within minimum","Fits stated scenario",0
+0,24,72,"Within minimum","Fits stated scenario",0
+0,47,48,"Within minimum","Fits stated scenario",0
+0,47,72,"Within minimum","Fits stated scenario",0
+0,48,48,"Check title","Check terms",0
+0,48,72,"Check title","Fits stated scenario",1
+0,60,48,"Check title","Check terms",0
+0,60,72,"Check title","Fits stated scenario",1
+0,72,48,"Check title","Check terms",0
+0,72,72,"Check title","Check terms",0
+10,24,48,"Within minimum","Fits stated scenario",0
+10,24,72,"Within minimum","Fits stated scenario",0
+10,47,48,"Within minimum","Fits stated scenario",0
+10,47,72,"Within minimum","Fits stated scenario",0
+10,48,48,"Check title","Check terms",0
+10,48,72,"Check title","Fits stated scenario",1
+10,60,48,"Check title","Check terms",0
+10,60,72,"Check title","Fits stated scenario",1
+10,72,48,"Check title","Check terms",0
+10,72,72,"Check title","Check terms",0
+27,24,48,"Within minimum","Fits stated scenario",0
+27,24,72,"Within minimum","Fits stated scenario",0
+27,47,48,"Within minimum","Fits stated scenario",0
+27,47,72,"Within minimum","Fits stated scenario",0
+27,48,48,"Check title","Check terms",0
+27,48,72,"Check title","Fits stated scenario",1
+27,60,48,"Check title","Check terms",0
+27,60,72,"Check title","Fits stated scenario",1
+27,72,48,"Check title","Check terms",0
+27,72,72,"Check title","Check terms",0
+29,24,48,"Check title","Check terms",0
+29,24,72,"Check title","Check terms",0
+29,47,48,"Check title","Check terms",0
+29,47,72,"Check title","Check terms",0
+29,48,48,"Check title","Check terms",0
+29,48,72,"Check title","Check terms",0
+29,60,48,"Check title","Check terms",0
+29,60,72,"Check title","Check terms",0
+29,72,48,"Check title","Check terms",0
+29,72,72,"Check title","Check terms",0
+30,24,48,"Check title","Check terms",0
+30,24,72,"Check title","Check terms",0
+30,47,48,"Check title","Check terms",0
+30,47,72,"Check title","Check terms",0
+30,48,48,"Check title","Check terms",0
+30,48,72,"Check title","Check terms",0
+30,60,48,"Check title","Check terms",0
+30,60,72,"Check title","Check terms",0
+30,72,48,"Check title","Check terms",0
+30,72,72,"Check title","Check terms",0
