@@ -153,9 +153,17 @@
 </nav></header>
 <main id="main">
 
-<section class="hero" id="experiments"><div class="eyebrow">Experiment record · 27 November – 19 December 2026</div><h1>What did the extra evidence buy?</h1>
+<section class="hero" id="experiments"><div class="eyebrow">Experiment record · 27 November – 22 December 2026</div><h1>What did the extra evidence buy?</h1>
 <p class="lead">We tested three ways an apparently good result can mislead. A model can fit the wrong evidence, a cost report can lose failed attempts, and two suppliers can share a single point of failure.</p>
 <div class="button-row"><a class="button" href="#thermal">Forecasts</a><a class="button secondary" href="#accounting">Cost and recovery</a><a class="button secondary" href="#access">Access and uncertainty</a><a class="button secondary" href="#evidence-2026-11-26">Earlier work</a></div></section>
+<section id="fleet"><div class="eyebrow">22 December · Synthetic scheduling experiment</div><h2>A service target can pass overall and fail in individual runs.</h2>
+<p class="section-lead">During planned maintenance, a reserved device kept 202 of 3,265 online arrivals waiting beyond two ticks. Allowing evaluation jobs to borrow the device after 12 ticks raised that count to 708. The worst batch wait fell from 60 to 43 ticks.</p>
+<div class="grid two"><article class="card"><h3>Reserve</h3><p>6.19% late · 511.4 mean cost units. Five of 30 runs exceeded 10% lateness.</p></article><article class="card"><h3>Borrow</h3><p>21.68% late · 417.5 mean cost units. All 30 runs exceeded 10% lateness.</p></article></div>
+<p>Four policies × three load levels × two maintenance conditions × 30 shared seeds gave 720 simulated runs. These comparisons are paired. Costs are illustrative. No physical GPUs were benchmarked.</p>
+<details class="log"><summary>Read the 24 comparison rows</summary><p>Load is the probability per arrival opportunity. Drain 1 means maintenance. Requests and late counts are pooled. Worst wait is the longest non-online wait in ticks. Cost is the mean charge per run. Eligibility requires at most 10% late overall and no batch wait above 60 ticks.</p><a href="/publications/ACE-WP07-results.csv" download>Download simulation results (CSV)</a></details>
+<div class="button-row"><a class="button" href="/publications/ACE-WP07.pdf">Read Working Paper 07 (PDF, 3 pages)</a><a class="button" href="/tools.html#ace-labs">Explore three interactive labs</a></div></section><section id="thermal-update"><div class="eyebrow">20–21 December · Thermal simulation</div><h2>A better typical forecast can still raise the worst error.</h2>
+<p>Cooling before heating produced a smaller worst error than repeating 25 W at each of 20 thermometer shifts. Across the 320 paired cases, the repeated setting still won 23 times.</p><p>On the cooling-then-heating schedule, changing how we fitted rounded readings improved 188 of 320 forecasts. The maximum error rose 6.68%, so we retained the original point fit. These are repeated development cases from 16 tasks. <a href="#thermal">See the original equal-energy test.</a></p></section>
+
 <section class="lab-entry"><div class="entry-box"><strong>Case study · Where did the 14 errors go?</strong><p>Trace 60 benchmark decisions and calculate when a second opinion pays for itself.</p><a href="/review-value.html">Explore the error map →</a></div></section>
 <section class="lab-entry"><div class="entry-box"><strong>Reproduce a synthetic result</strong><p>Compare 55 combinations of review budgets and score thresholds. Keep this teaching dataset separate from the thermal experiments.</p><a href="/field-lab.html#data">Open the field lab →</a> &nbsp; <a href="/reading-room.html">Reading room →</a></div></section>
 <section id="thermal">

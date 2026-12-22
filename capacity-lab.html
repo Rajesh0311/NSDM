@@ -1,0 +1,44 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Capacity economics lab | NSDM Institute</title><link rel="canonical" href="https://neuro-symbolic-decisions.co.za/capacity-lab.html"><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{max-width:970px;margin:auto;padding:4%;background:#0a1926;color:#eff6fa;font:16px/1.55 system-ui}header,nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}header,b,summary{color:#73ead5}header{font:600 13px monospace;letter-spacing:1px;border-bottom:1px solid #395060;padding:12px 0}h1{font-size:clamp(28px,5vw,44px);line-height:1.1}section{padding:18px;border-radius:14px;background:#122938;margin:18px 0}p,label,footer{color:#c6d7e0}select,button,textarea{display:block;max-width:100%;font:inherit;color:white;background:#102231;border:1px solid #678799;padding:9px;border-radius:8px;margin:6px 0}textarea{width:100%}button{color:#092234;background:#7bead0;font-weight:650;cursor:pointer}td,th{text-align:right;padding:6px 2px;border-bottom:1px solid #436073}td:first-child,th:first-child{text-align:left}table{width:100%;font-size:clamp(12px,2vw,16px)}.selected{color:#ffd191}footer{font-size:13px}a{color:#89d7fa}svg{width:100%;display:block}summary{cursor:pointer}
+a{color:#81e6d5} .backlink{display:inline-block;margin-bottom:18px;font-weight:600} summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd191}</style><a class="backlink" href="/tools.html#ace-labs">← NSDM Institute · All labs</a><header>METAFORGEX AI　 /　 ACE × NSDM <span>CAPACITY DESK　01</span></header>
+<h1>What does a shortage cost?</h1><p>Reserve capacity for incoming work in five-second windows. Each unused token of capacity costs one point. Each uncovered token costs the selected penalty. Lower total loss wins.</p>
+<section><nav>
+<label>Workload<select id=w><option value=conv>Conversation</option><option value=code>Code</option></select></label>
+<label>Shortage penalty<select id=p><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+<label>Choose a policy<select id=m><option>Last</option><option>Mean4</option><option>Median</option><option>Quantile</option></select></label></nav>
+<p>Last repeats the last window. Mean4 averages the previous four. Median uses the full history. Quantile picks the historical value at rank ⌈n × penalty / (penalty + 1)⌉ in ascending order.</p>
+<b id=hist></b><div id=chart></div><label>Predict which policy wins and identify one risk<textarea id=why></textarea></label><button id=run>Score the next windows →</button><span id=msg role=status></span></section>
+<section id=out hidden><b id=winner></b><div id=results></div><p id=delta></p><details><summary>Inspect your decisions in time order</summary><div id=detail></div></details><p>Change only the penalty. Did the workload change? Explain why the preferred decision might change anyway. Now try the other trace without changing the rule.</p><label>Explain one reversal and what might invalidate it<textarea id=note></textarea></label><button id=save>Export practice record</button></section>
+<footer>AI-assisted learning exercise. Use fictional details only. Answers stay in your browser unless you share an export. Real arrivals and generated token counts from modified <a href="https://github.com/Azure/AzurePublicDataset/blob/master/AzureLLMInferenceDataset2023.md">Microsoft Azure 2023 excerpts</a>, 400 rows each, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Each window counts the eventual output tokens of requests arriving then. The replay assumes each past total is known at the next boundary. Production outputs can arrive later. These points are simulated costs. No service times, financial prices or GPU measurements. Visible data for practice only. Export before changing controls.</footer>
+<script>
+const data={"code": [0, 0, 0, 0, 71, 736, 506, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 136, 627, 369, 2707, 610, 83, 281, 1324, 2183], "conv": [849, 1023, 804, 1722, 2590, 3392, 3679, 6767, 10571, 8287, 4321, 8483, 5985, 6176, 6472, 7022, 7767, 4591, 5876, 5537]},$=s=>document.getElementById(s),names=['Last','Mean4','Median','Quantile']
+let y,n,record
+function reset(){
+ y=data[$('w').value];n=Math.floor(y.length*.75);record=null
+ $('out').hidden=true;$('msg').textContent='';$('note').value=''
+ let max=Math.max(...y.slice(0,n))
+ $('hist').textContent=n+' training windows · peak '+max+' tokens · '+(y.length-n)+' test windows'
+ $('chart').innerHTML='<svg viewBox="0 0 660 128" role="img" aria-label="Training demand over time">'+y.slice(0,n).map((v,i)=>'<rect x="'+660*i/n+'" y="'+(120-110*v/max)+'" width="'+(660/n-3)+'" height="'+110*v/max+'" fill="#73ead5"><title>Capacity economics lab | NSDM Institute</title><link rel="canonical" href="https://neuro-symbolic-decisions.co.za/capacity-lab.html"><link rel="icon" href="/favicon.svg"></rect>').join('')+'</svg>'
+}
+function table(head,rows,mark){return '<table><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map((r,i)=>'<tr class="'+(mark===i?'selected':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'}
+function score(){
+ if(!$('why').value.trim()){$('msg').textContent='Write a forecast first.';return}
+ let p=+$('p').value,k=$('m').selectedIndex,logs=names.map(()=>[])
+ for(let i=n;i<y.length;i++){
+ let h=y.slice(0,i).sort((a,b)=>a-b)
+ let a=[y[i-1],y.slice(i-4,i).reduce((a,b)=>a+b)/4,(h[Math.floor((i-1)/2)]+h[Math.floor(i/2)])/2,h[Math.ceil(i*p/(p+1))-1]]
+ a.forEach((r,j)=>{let idle=Math.max(r-y[i],0),miss=Math.max(y[i]-r,0);logs[j].push([i+1,y[i],r,idle,miss,idle+p*miss])})
+ }
+ let totals=logs.map((l,j)=>[names[j],...[3,4,5].map(c=>l.reduce((s,r)=>s+r[c],0))]),low=Math.min(...totals.map(t=>t[3]))
+ $('results').innerHTML=table(['Policy','Idle','Short','Loss'],totals,k)
+ $('detail').innerHTML=table(['Bin','Actual','Plan','Idle','Short','Loss'],logs[k])
+ $('winner').textContent='Lowest loss · '+totals.filter(t=>t[3]===low).map(t=>t[0]).join(' and ')
+ $('delta').textContent='Your choice cost '+(totals[k][3]-low)+' points above the best tested policy. The next forecast updates only after observing the prior window.'
+ record={trace:$('w').value,penalty:p,policy:names[k],prediction:$('why').value,totals,windows:logs[k]}
+ $('out').hidden=false;$('msg').textContent='';$('out').scrollIntoView()
+}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...record,reflection:$('note').value},null,2)],{type:'application/json'}));a.download='ACE-capacity-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+for(let id of ['w','m','p'])$(id).onchange=reset
+$('why').oninput=reset;$('run').onclick=score;reset()
+</script></html>

@@ -29,6 +29,9 @@
 <a href="#impact">8 · Outcomes</a>
 </nav>
 </section>
+<section id="capacity-loss"><div class="eyebrow">Capacity planning · Asymmetric loss</div><h2>What should a shortage cost?</h2>
+<p>Call demand <i>y</i>, reserved capacity <i>a</i> and the shortage penalty <i>p</i>. Each idle unit costs one point.</p><p><strong>Loss = max(a − y, 0) + p × max(y − a, 0)</strong></p><p>One more unit costs one point if idle and saves <i>p</i> points if needed. Balancing these gives a target cumulative probability of p/(1 + p). When p = 4, choose the 80th percentile of past demand. A changing workload can make that estimate unreliable.</p><a class="button" href="/capacity-lab.html">Test the rule on two workloads</a></section>
+
 <section class="lab-entry"><div class="entry-box"><strong>Dependence and the cost of a second opinion</strong><p>Derive joint error, value a review and find the break-even degree of sharing.</p><a href="/coupling.html#verify">Run the shared failure experiments →</a></div></section>
 
 <section id="energy">

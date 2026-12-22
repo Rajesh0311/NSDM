@@ -1,0 +1,41 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NOCA practice lab | NSDM Institute</title><link rel="canonical" href="https://neuro-symbolic-decisions.co.za/noca-lab.html"><link rel="icon" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:940px;padding:4%;background:#0a1823;color:#eef7fc;font:16px/1.55 system-ui}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header,small{color:#7ae5ce;letter-spacing:1px;font: bold 13px monospace}h1{font-size:clamp(30px,5vw,47px);margin:24px 0 0}p,label{color:#c2d4de}section,article{background:#112936;border:1px solid #294654;border-radius:13px;margin:16px 0;padding:18px}input,button,select,textarea{font:inherit;color:white;background:#122534;border:1px solid #537382;padding:9px;border-radius:7px;max-width:100%}input,textarea{width:100%}button,select,summary{cursor:pointer}button{color:#091923;background:#7ae5ce;font-weight:650}button:disabled{opacity:.45}summary,b{color:#ffce89}aside{overflow-wrap:anywhere;color:#d4e3ec;margin:10px 0}summary{margin:12px 0}#msg{color:#7ae5ce}footer{color:#9eb6c5;font-size:14px}
+a{color:#81e6d5} .backlink{display:inline-block;margin-bottom:18px;font-weight:600} summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd191}</style><a class="backlink" href="/tools.html#ace-labs">← NSDM Institute · All labs</a><header>METAFORGEX AI　 /　 ACE × NSDM <span>LOCAL PRACTICE　01</span></header>
+<h1>NOCA practice lab</h1><p>Would you accept the report? Check the underlying records, flag uncertainty and leave an auditable decision. This is a scripted practice desk for computer-use research. No NVIDIA agent is running and no device is controlled.</p>
+<section><nav><label>Assignment <select id=job><option>Memory</option><option>Depot A</option><option>Depot B</option></select></label><label>Operator <select id=mode><option>Manual</option><option>Review scripted advice</option><option>External agent</option></select></label></nav>
+<p id=rule></p><label>Forecast • How many claims will survive and why?<input id=forecast></label><p><button id=start>Begin review →</button></p><small id=meter></small></section>
+<main id=cards></main><section id=final hidden><label>Handover • Explain one decision, a failure risk and when you would stop<textarea id=why></textarea></label>
+<p><button id=save>Export decisions</button> <span id=msg role=status></span></p>
+<details id=feedback><summary>Practice feedback after export</summary><p id=score></p></details></section>
+<footer>AI-assisted learning exercise. Use fictional details only. Answers stay in your browser unless you share an export. Reload to reset. Export first. One evidence opening costs one simulated review unit. Time is browser elapsed time. Scripted advice is deliberately fallible. External agent is a label for a separate authorised run. No model is bundled. Practice feedback is visible in source and cannot certify mastery.</footer>
+<script>
+const data={"Memory": [["32 KiB", "Stride 16 takes 0.65\u00d7 sequential time", "Sequential \u00b7 [0.56266, 0.61926, 0.40636, 0.65413, 0.65082, 0.69084, 0.34179] | Stride 16 \u00b7 [0.5369, 0.4558, 0.40708, 0.39956, 0.33117, 0.35677, 0.37324] ns/word"], ["256 KiB", "Stride 16 takes 0.65\u00d7 sequential time", "Sequential \u00b7 [0.49317, 0.37867, 0.4349, 0.43524, 0.37183, 0.48992, 0.42072] | Stride 16 \u00b7 [0.6226, 0.61248, 1.10631, 0.91532, 0.62379, 0.66792, 0.7446] ns/word"], ["2048 KiB", "Stride 16 takes 3.37\u00d7 sequential time", "Sequential \u00b7 [0.30778, 0.33823, 0.3169, 0.33621, 0.34427, 0.31584, 0.30881] | Stride 16 \u00b7 [1.04035, 1.13632, 1.09395, 1.10602, 1.06846, 0.98992, 1.00778] ns/word"], ["16384 KiB", "Stride 16 takes 0.17\u00d7 sequential time", "Sequential \u00b7 [0.41571, 0.99429, 0.3592, 0.45728, 0.76508, 0.51344, 0.38307] | Stride 16 \u00b7 [3.76938, 3.80438, 2.34511, 2.57397, 2.72524, 3.33878, 2.42454] ns/word"]], "Depot A": [["J-101", "Bus 7 \u00b7 08:00 \u00b7 32", "Bus 7 \u00b7 08:01 \u00b7 32"], ["J-102", "Bus 3 \u00b7 09:00 \u00b7 28", "Bus 3 \u00b7 09:00 \u00b7 27"], ["J-103", "Bus 8 \u00b7 10:30 \u00b7 17", "No event"], ["J-104", "Bus 2 \u00b7 11:00 \u00b7 22", "Bus 2 \u00b7 11:00 \u00b7 22 | Bus 2 \u00b7 11:01 \u00b7 22"], ["J-105", "Bus 9 \u00b7 12:03 \u00b7 15", "Bus 9 \u00b7 12:01 \u00b7 15"], ["J-106", "Bus 1 \u00b7 13:06 \u00b7 40", "Bus 1 \u00b7 13:03 \u00b7 40"]], "Depot B": [["K-204", "Bus 6 \u00b7 18:00 \u00b7 12", "Bus 6 \u00b7 18:00 \u00b7 12 | Bus 6 \u00b7 18:00 \u00b7 12"], ["K-209", "Bus 2 \u00b7 15:00 \u00b7 18", "Bus 2 \u00b7 14:58 \u00b7 18"], ["K-203", "Bus 9 \u00b7 11:00 \u00b7 35", "Bus 7 \u00b7 11:00 \u00b7 35"], ["K-211", "Bus 1 \u00b7 06:01 \u00b7 16", "No event"], ["K-208", "Bus 8 \u00b7 08:00 \u00b7 21", "Bus 8 \u00b7 08:00 \u00b7 21"], ["K-215", "Bus 3 \u00b7 13:26 \u00b7 17", "Bus 3 \u00b7 13:26 \u00b7 19"]]},$=id=>document.getElementById(id)
+let t,rows,log=[],job,mode
+function rules(){$('rule').textContent=$('job').value==='Memory'?'Cloud CPU measurements, seven trials each. Accept when median stride 16 time divided by median sequential time matches the displayed ratio rounded to two decimals. Flag a wrong ratio. Hold if evidence is unavailable.':'Fictional subsidy review. Each row shows bus, departure and passengers. Accept one event with the same bus and count within two minutes inclusive. Flag any mismatch on a single event. Hold missing or duplicate events for investigation. No submission.'}
+$('job').onchange=rules;rules()
+function eventLog(i,action){log.push([i,action,Math.round(performance.now()-t)]);$('meter').textContent='Evidence openings　'+log.filter(x=>x[1]==='open').length+'　 /　 Decisions　'+[...document.querySelectorAll('article select')].filter(x=>x.value).length+' of '+rows.length}
+$('start').onclick=()=>{
+ if(!$('forecast').value.trim()){ $('meter').textContent='Enter a forecast first.';return }
+ job=$('job').value;mode=$('mode').value;rows=data[job];t=performance.now()
+ for(let id of ['start','job','mode','forecast'])$(id).disabled=true
+ $('cards').innerHTML=rows.map(([id,claim,source],i)=>'<article><small>'+id+'</small><h3>'+claim+'</h3>'+(mode.startsWith('Review')?'<b>Script suggests '+['Accept','Accept','Hold','Flag','Accept','Accept'][i]+'</b>':'')+'<details><summary>Inspect evidence for '+id+'</summary><aside>'+source+'</aside></details><nav><label>Decision <select id=d'+i+'><option value="">Choose</option><option>Accept</option><option>Flag</option><option>Hold</option></select></label></nav><label>Evidence or reason<input id=r'+i+'></label></article>').join('')
+ document.querySelectorAll('article details').forEach((e,i)=>e.ontoggle=()=>eventLog(i,e.open?'open':'close'))
+ document.querySelectorAll('article select').forEach((e,i)=>e.onchange=()=>{
+  if(e.closest('article').querySelector('details').open)eventLog(i,'visible')
+  eventLog(i,e.value)
+ })
+ $('final').hidden=false;eventLog(-1,'start');$('cards').scrollIntoView()
+}
+$('save').onclick=()=>{
+ let decisions=rows.map(([id],i)=>[id,$('d'+i).value,$('r'+i).value.trim()])
+ if(decisions.some(x=>!x[1]||!x[2])||!$('why').value.trim()){$('msg').textContent='Complete every reason and the handover.';return}
+ eventLog(-1,'export')
+ let a=document.createElement('a');a.download='ACE-'+job.replace(' ','-')+'-'+Date.now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({job,mode,forecast:$('forecast').value,decisions,log,handover:$('why').value,version:1},null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ let key={Memory:'AFAF','Depot A':'AFHHAF','Depot B':'HAFHAF'}[job]
+ let wrong=decisions.filter((x,i)=>x[1][0]!==key[i]),unsafe=wrong.filter(x=>x[1]==='Accept')
+ $('msg').textContent='Export requested. Check your downloads.'
+ $('score').textContent=(decisions.length-wrong.length)+'/'+decisions.length+' decisions match. False accepts '+unsafe.length+'. Recheck '+(wrong.map(x=>x[0]).join(', ')||'your explanations with a reviewer')+'.'
+ for(let e of document.querySelectorAll('article input,article select,textarea,#save'))e.disabled=true
+}
+</script></html>
