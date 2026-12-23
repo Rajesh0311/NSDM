@@ -58,7 +58,12 @@ for(const [name,fields] of Object.entries(config)){
  title=r.status
  rows=[['Direct receipts',r.direct_USD],['Conditional receipts',r.residual_USD],['Operating costs',-r.cost_USD],['Debt service',-r.service_USD],['Gap without support',r.without_USD],['Gap with support',r.with_USD]]
  unit='First-year cash flows · USD'
- desc='Minimum direct occupancy with support · '+(!r.available_hours?'No hours available':r.min_load_pct===null?(r.with_USD>=0?'0% • extra direct hours do not help':'No viable occupancy'):r.min_load_pct>100?'Above 100% • infeasible':num(Math.max(0,r.min_load_pct))+'%')+'.'+(r.max_late_pct==null?'':'<br><br>Direct billings that can slip past year end · '+(r.max_late_pct<0?'Shortfall even if all pay':num(Math.min(100,r.max_late_pct))+'%')+'.')
+ const eligible=[]
+ for(let load=0;load<=100;load++){
+  if(systems.gpu({...x,load}).with_USD>=0)eligible.push(load)
+ }
+ const span=eligible.length===1?eligible[0]+'%':eligible[0]+'–'+eligible.at(-1)+'%'
+ desc='Direct occupancy that covers payments with support (slider steps) · '+(!r.available_hours?'No hours available':eligible.length?span:'No viable slider setting')+'.'+(r.max_late_pct==null?'':'<br><br>Direct billings that can slip past year end · '+(r.max_late_pct<0?'Shortfall even if all pay':num(Math.min(100,r.max_late_pct))+'%')+'.')
  const target=root.querySelector('.surface'),id=document.activeElement?.dataset.pair
  target.innerHTML=matrix(x)
  if(id)target.querySelector('[data-pair="'+id+'"]').focus({preventScroll:true})

@@ -1,7 +1,22 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>ACE systems simulator | NSDM Institute</title><link rel="canonical" href="https://neuro-symbolic-decisions.co.za/ace-simulator.html"><link rel="icon" href="/favicon.svg">
 <style>
 *{box-sizing:border-box}body{background:#091621;color:#edf6f7;font:16px/1.52 system-ui;margin:0}main{max-width:1050px;margin:auto;padding:4vw 4%}header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between;border-bottom:1px solid #33505d;padding-bottom:18px}b,small,a,summary{color:#70e3ce}small,header{font: bold 13px monospace;letter-spacing:1px}nav{margin:24px 0}button,select,textarea{background:#152c3c;color:white;border:1px solid #416073;font:inherit;border-radius:7px;padding:10px;max-width:100%}button,summary{cursor:pointer}button:hover,button.on,#go{background:#76e3c7;color:#072027}h1{font-size:clamp(26px,4vw,40px);line-height:1.14;margin:14px 0}p,label,details{color:#bfd0dc}article,section{background:#102331;border-radius:13px;padding:20px;margin:16px 0}label{display:block;font-size:14px}select{display:block;margin:6px 0}textarea{width:100%;margin:6px 0 12px}#out:empty{display:none}.meter{height:10px;background:#66dac4;margin:5px 0;border-radius:3px}.amber{background:#ffbf74}td,th{padding:7px;text-align:left;border-bottom:1px solid #314758}table{width:100%;font-size:14px}summary{margin:12px 0}#status{color:#ffc77c}strong{color:white}footer{font-size:13px;color:#92b1c2}pre{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.45;cursor:default}
-a{color:#81e6d5} .backlink{display:inline-block;margin-bottom:18px;font-weight:600} summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd191}</style><main><a class="backlink" href="/tools.html#ace-labs">← NSDM Institute · All labs</a><header><span>METAFORGEX AI　 /　 ACE</span><small>SYSTEMS LAB　01　 •　 PRACTICE</small></header>
+a{color:#81e6d5} .backlink{display:inline-block;margin-bottom:18px;font-weight:600} summary:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #ffd191}</style>
+<style>
+@media screen and (forced-colors:none){
+main{--filaments:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20360%20170%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M0%20155%20C140%20150%20160%2010%20260%2065%20S330%20100%20370%2015%22%20stroke%3D%22%2368ede3%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20156%20C140%20147%20160%2017%20260%2068%20S330%2094%20370%2017%22%20stroke%3D%22%2368ede3%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20157%20C140%20144%20160%2024%20260%2071%20S330%2088%20370%2019%22%20stroke%3D%22%2368ede3%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20158%20C140%20141%20160%2031%20260%2074%20S330%2082%20370%2021%22%20stroke%3D%22%2368ede3%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20159%20C140%20138%20160%2038%20260%2077%20S330%2076%20370%2023%22%20stroke%3D%22%2368ede3%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20160%20C140%20135%20160%2045%20260%2080%20S330%2070%20370%2025%22%20stroke%3D%22%2368ede3%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20161%20C140%20132%20160%2052%20260%2083%20S330%2064%20370%2027%22%20stroke%3D%22%2368ede3%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20162%20C140%20129%20160%2059%20260%2086%20S330%2058%20370%2029%22%20stroke%3D%22%2387bbff%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20163%20C140%20126%20160%2066%20260%2089%20S330%2052%20370%2031%22%20stroke%3D%22%2387bbff%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20164%20C140%20123%20160%2073%20260%2092%20S330%2046%20370%2033%22%20stroke%3D%22%2387bbff%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20165%20C140%20120%20160%2080%20260%2095%20S330%2040%20370%2035%22%20stroke%3D%22%2387bbff%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20166%20C140%20117%20160%2087%20260%2098%20S330%2034%20370%2037%22%20stroke%3D%22%2387bbff%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20167%20C140%20114%20160%2094%20260%20101%20S330%2028%20370%2039%22%20stroke%3D%22%2387bbff%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20168%20C140%20111%20160%20101%20260%20104%20S330%2022%20370%2041%22%20stroke%3D%22%23ffd694%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20169%20C140%20108%20160%20108%20260%20107%20S330%2016%20370%2043%22%20stroke%3D%22%23ffd694%22%20stroke-opacity%3D%22.16%22/%3E%3Cpath%20d%3D%22M0%20170%20C140%20105%20160%20115%20260%20110%20S330%2010%20370%2045%22%20stroke%3D%22%23ffd694%22%20stroke-opacity%3D%22.16%22/%3E%3C/svg%3E");
+ background:var(--filaments) right top/ min(65%,480px) auto no-repeat}
+#out{background:radial-gradient(ellipse at top right,#183e51,transparent 70%),#102331;box-shadow:inset 0 2px #70e3ce}
+#out .meter{background:repeating-linear-gradient(90deg,transparent 0 14px,#09273566 14px 16px),linear-gradient(90deg,#439be1,#79ffe0)}
+#out .amber{background:repeating-linear-gradient(90deg,transparent 0 14px,#09273566 14px 16px),linear-gradient(90deg,#ed775e,#ffd388)}
+#out td[data-share]{background:linear-gradient(90deg,var(--tone),transparent) left bottom/var(--share) 70% no-repeat;box-shadow:inset 0 -2px #ffffff10}
+#out td[data-share]::after{content:"";display:block;height:0;position:relative;top:6px;width:var(--share);box-shadow:0 0 0 1px var(--line)}
+@media(prefers-reduced-motion:no-preference){
+ #out .meter{transform-origin:left;animation:scan-lanes .4s ease-out}
+ @keyframes scan-lanes{from{transform:scaleX(0)}}
+}
+}
+</style><main><a class="backlink" href="/tools.html#ace-labs">← NSDM Institute · All labs</a><header><span>METAFORGEX AI　 /　 ACE</span><small>SYSTEMS LAB　01　 •　 PRACTICE</small></header>
 <nav id=tabs></nav><small id=kind></small><h1 id=title></h1><p id=brief></p><details><summary>Inspect the model and assumptions</summary><p id=model></p></details>
 <article><div class=row id=controls></div><label>Before running • Predict a number and explain why<textarea id=pred placeholder="Which resource will bind first? What result would surprise you?"></textarea></label><button id=go>Run comparison →</button> <span id=status role=status></span></article>
 <section id=out aria-live=polite></section>
@@ -72,4 +87,20 @@ $('controls').onchange=()=>{clearResult();$('note').value=''}
 $('pred').oninput=clearResult;$('go').onclick=compare
 $('save').onclick=()=>{let a=document.createElement('a');a.download='ACE-'+m+'-'+Date.now()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({...run,historyLog,defence:$('note').value,assistance:$('aid').value,status:'practice, unassessed'})],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 switchTo(0)
+
+// Render each numeric pair against its own row maximum. Leave report values untouched.
+new MutationObserver(()=>{
+ for(const row of document.querySelectorAll('#out tr')){
+  const cells=Array.from(row.cells).slice(1), values=cells.map(c=>Number(c.textContent));
+  const max=Math.max(...values);
+  if(values.length!==2||!Number.isFinite(max)||max<=0||Math.min(...values)<0)continue;
+  cells.forEach((cell,i)=>{
+   if(!values[i])return;
+   cell.dataset.share='row';
+   cell.style.setProperty('--share',100*values[i]/max+'%');
+   cell.style.setProperty('--tone',i?'#ffbd712b':'#71f2de33');
+   cell.style.setProperty('--line',i?'#ffbf74':'#70e3ce');
+  });
+ }
+}).observe(document.getElementById('out'),{childList:true});
 </script></html>

@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>NSDM • What fits? What survives?</title>
+<link rel="canonical" href="https://neuro-symbolic-decisions.co.za/silicon-lab.html">
+<meta name="description" content="Compare weight storage and attention state, test a model’s confidence and decide whether to pay for an unreliable reading. Three synthetic exercises with worked answers.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1050px;background:#f5f3ea;color:#162f34;font:17px/1.5 system-ui;padding:4%}header,section{padding:clamp(17px,4vw,40px);border-radius:17px;margin-bottom:20px;background:white}header{background:#10353b;color:white}h1,h2{font:normal clamp(29px,4vw,48px)/1.1 system-ui;margin:14px 0}h2{font-size:31px}small,b,a{color:#00695e}header small{color:#90e0c8}small{font-weight:bold;letter-spacing:1px}label{display:flex;flex-direction:column;font-size:15px}select,input{font:inherit;width:100%;accent-color:#057568;padding:6px;margin:4px 0}article{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px}aside{background:#e7f5ee;padding:16px;border-radius:10px;margin:16px 0}summary{cursor:pointer;font-weight:bold}details{padding:12px 0;border-top:1px solid #dae0df}output{font-variant-numeric:tabular-nums}i{display:block;height:10px;background:linear-gradient(90deg,#126459,#098775 60%,#478bb7);border-radius:4px;margin-bottom:9px}button{padding:9px 18px;border:none;background:#133e42;color:white;border-radius:6px;font:inherit}p{max-width:76ch}
+#loss i{background:linear-gradient(90deg,#92471e,#ca6732,#db9148)} #prob i{background:linear-gradient(90deg,#30347e,#585cb0,#5785b7)} @media(prefers-reduced-motion:no-preference){i{animation:show .22s ease-out;transform-origin:left}@keyframes show{from{transform:scaleX(.8)}}}
+header{background:radial-gradient(ellipse at top right,#185859,transparent 65%),#091621}header a{color:#90ffe3}a:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d47b30;outline-offset:3px}button{cursor:pointer}code{overflow-wrap:anywhere}small{font-size:13px}body{overflow-wrap:anywhere}
+</style>
+<header><a href="/tools.html#ace-labs">← NSDM Institute · All labs</a><p></p><small>METAFORGEX AI &nbsp; / &nbsp; ACE × NSDM &nbsp; / &nbsp; S01</small><h1>What fits? What survives?</h1>Three ways to test a shortcut before trusting it. Interactive teaching edition • 23 December 2026 • Synthetic scenarios</header>
+<form>
+<section><small>01 / SILICON & MEMORY</small><h2>Will the whole request fit?</h2>
+<p>Try 30 billion weights on a 6 GB device. Then change only the context length. Where does the next byte come from?</p>
+<article>
+<label>Weights in billions<select id=w><option>2<option>7<option>30<option selected>70</select></label>
+<label>Encoding<select id=e><option value=16>FP16<option value=4>INT4<option value=2>2 bits per trit<option value=1.6 selected>5 trits per byte<option value=ideal>Ideal log₂ 3</select></label>
+<label>Budget in decimal GB<select id=b><option>6<option>8<option>16<option>24<option>80</select></label>
+<label>Tokens per sequence<select id=n><option>512<option selected>4096<option>16384<option>65536</select></label>
+<label>Concurrent sequences<select id=s><option>1<option>4<option>16</select></label>
+<label>Other GB reserved<select id=r><option>0<option selected>1<option>3</select></label></article>
+<aside aria-live=polite id=mem></aside><div id=bars></div>
+<details><summary>Teacher’s key • Why 1.58 is different from 1.6</summary>
+<p>Three choices carry log₂(3) bits at uniform probabilities. Five such digits have 243 possible combinations, which fit in one byte. A simple fixed field uses two bits each. At 70B these cases cost 13.868, 14 and 17.5 GB respectively, before any state. Skewed distributions and additional structure can change compression.</p>
+<p>Keys and values store earlier attention projections. This dense example uses 2 × 32 layers × 8 KV heads × 128 components × 2 bytes per element per token per sequence. Architecture held constant to isolate effects. Real networks differ. Allow for scales, scratch space, the OS and fragmentation. Removing cache trades storage for repeated work and still requires working memory. The budget check cannot certify a device.</p></details></section>
+<section><small>02 / COGNITION & EVIDENCE</small><h2>Can a sharper answer be more wrong?</h2>
+<p>A toy model ranks actions using scores 3, 2 and 0. A separate evaluator knows the correct action is B. Change temperature without changing the evidence.</p>
+<label for=t>Temperature <span id=temp></span><input type=range min=1 max=25 value=7 id=t></label><div id=prob></div>
+<details><summary>Teacher’s key • Confidence versus accuracy</summary><p>Divide the scores by temperature, exponentiate and normalise. The largest score always wins for positive temperature. Cooling concentrates probability on A. No information was acquired. For the next evaluation compare log loss, error and abstention on the same held-out cases. A sample frequency alone cannot certify truth.</p></details></section>
+<section id="silence"><small>03 / T2 THERMAL DECISIONS</small><h2>What does silence tell us?</h2>
+<p>One in five simulated units is hot. A quarter of readings fail. Move the failure risk between hot and cool units while holding the overall failure rate fixed. Decide what to do after silence.</p>
+<label for=f>Failure among hot units <span id=hot></span><input id=f type=range min=5 max=45 value=5></label>
+<aside id=therm aria-live=polite></aside><div id=loss></div>
+<details><summary>Teacher’s key • Which choice survives uncertainty?</summary>
+<p>At a 3 K rise limit only the hot unit exceeds it. A miss costs 100 and stopping a cool unit costs 20. Stop when the posterior exceeds 20/120. Given silence, the hot probability is 0.2f/0.25 = 0.8f. The action switches at f = 5/24. At equality both actions cost the same. This conditional rule assumes a known mechanism and ignores any additional miss constraint.</p>
+<p>Each attempted reading costs 8, including failures. On delivery the hot and cool positive rates are 90% and 20%. Both displayed read rules stop on positive and continue on negative. With f unknown, compare worst losses across the full slider. Stop immediately costs 16. The best fixed deterministic purchase costs up to 16.94. A useful observation at either endpoint need not justify buying it under uncertainty.</p>
+<p>Look for another observable. Delivered positives per assignment equal 0.29 − 0.14f. They distinguish these cases if the prior and delivered test characteristics are known and stable. In a finite sample quantify uncertainty before acting.</p></details></section>
+<section id="reproduce"><small>REPRODUCE / 23 DECEMBER 2026</small><h2>Did the decision change?</h2>
+<p>Five ternary weights fit in a byte. Across 243 weight patterns and 32 sign inputs, packing preserved every one of 7,776 dot products. Rounding higher precision weights first was a different experiment. It changed 928 of 5,832 decisions. Only 48 changed strictly from positive to negative or vice versa. The others involved a zero score.</p>
+<details><summary>How to rerun the checks</summary>
+<p><a href="/lab/silicon.py" download>Download the Python experiment</a>. In a terminal in the download folder, run <code>python3 silicon.py results</code> with Python 3.10 or later and a new output folder. No extra packages are required. Open kernel.json, memory.csv and robust.csv in that folder.</p>
+<p>Rounding test. Use three weights in quarter steps from −1 to 1, round to the nearest integer with ties to even and test all eight sign inputs. Choose the positive action only for a score above zero. These deliberately small cases measure arithmetic and decision sensitivity. They reveal no device speed, power draw or model accuracy.</p>
+<p>Thermal test. The simulated hot and cool rises after six steps are 10(1 − 0.9⁶) K and 2(1 − 0.5⁶) K. Test 3 K and 5 K limits and read prices of 8 or 12 loss units. For buy_101 the digits mean stop, continue, stop for positive, negative and missing readings. The loss includes unsuccessful reads. Eligibility tests an illustrative 2% limit on missed exceedances per assignment. The slider shows unconstrained losses. Each fixed rule has linear or constant loss in the hot failure rate, so its worst case is at an endpoint.</p></details>
+<p>AI-assisted educational simulation. <a href="/evidence.html#silicon">See the evidence and limitations →</a></p></section>
+<section><small>04 / TRANSFER TO THE WORKBENCH</small><h2>How to use the ten guide tools</h2>
+<p>Open the <a href="https://www.beyondtomorrowpodcast.com/field-guides/beyond-the-equations">original field guide</a> separately. The exercises below are proposed extensions. The first three panels above work offline.</p>
+<details><summary>01–04 &nbsp; Representation and generation</summary>
+<p><b>Tensors</b> • Peel the image into channels. Permute a tensor’s axes and predict both its byte count and the stride a kernel reads. Check a contiguous copy against a view.</p>
+<p><b>Softmax</b> • Use panel 2. Compare a changed temperature with an extra reliable measurement. Score both against the same labels.</p>
+<p><b>Diffusion</b> • Scrub through a denoising path. Compare seeded reconstructions with an analytic thermal trajectory. Ask which conserved quantity or boundary condition the visual explanation actually checks.</p>
+<p><b>Ternary arithmetic</b> • Predict a signed sum by hand, then use panel 1. Run the supplied Python tests. Explain why exact storage of an already ternary vector says little about rounding a trained network.</p></details>
+<details><summary>05–08 &nbsp; Reliability and scientific verification</summary>
+<p><b>Moravec’s paradox</b> • In a disposable NOCA mock screen, shift one unit label. Compare extraction errors with arithmetic errors on identical clean records. Require a halt on ambiguity.</p>
+<p><b>Convex hull</b> • Put training examples near −3 and +3. Zero is inside their hull but far from either group. Compare nearest-example distance with hull membership before trusting interpolation.</p>
+<p><b>Flow visualiser</b> • Change geometry while holding the displayed flow settings fixed. Separate a qualitative wake prediction from a numerical claim. Require units, initial conditions, convergence and a reference solution before using a simulator as evidence.</p>
+<p><b>Finding and checking</b> • Ask one learner to propose a GPU schedule and another to check memory and quota compliance. Time each separately. Feasibility does not establish optimality or resolve P versus NP.</p></details>
+<details><summary>09–10 &nbsp; Trust and disclosure</summary>
+<p><b>Post-quantum migration</b> • Inventory component versions and supported standard interfaces in an offline manifest. Test interoperability with established libraries only.</p>
+<p><b>Zero knowledge</b> • Sketch which report fields a reviewer needs for a budget check. Compare full and minimised synthetic logs. Redaction alone offers no cryptographic proof.</p></details>
+<button type=reset>Reset cases</button></section></form>
+<script>
+const el=k=>document.getElementById(k),v=k=>+el(k).value,fmt=x=>x.toFixed(3),pct=x=>(100*x).toFixed(1)+'%';
+function lines(rows,max){return rows.map(([name,z,title])=>name+' · '+title+'<i style="width:'+100*z/max+'%"></i>').join('')}
+function draw(){
+let a=v('w')*(v('e')||Math.log2(3))/8,k=131072*v('n')*v('s')/1e9,u=a+k+v('r'),b=v('b');
+el('mem').innerHTML='<b>'+fmt(u)+' GB total</b> · '+fmt(Math.abs(b-u))+(u>b?' GB over budget':' GB left in this estimate')+'<br>Weights '+fmt(a)+' GB · KV '+fmt(k)+' GB · Other '+v('r')+' GB';
+el('bars').innerHTML=lines([['Required',u,fmt(u)+' GB'],['Budget',b,b+' GB']],Math.max(u,b));
+let T=v('t')/10,q=[0,-1,-3].map(x=>Math.exp(x/T)),z=q.reduce((a,b)=>a+b);
+el('temp').textContent=T.toFixed(1);el('prob').innerHTML=lines(q.map((x,i)=>['ABC'[i],x/z,pct(x/z)]),1);
+let f=v('f')/100,h=.8*f;el('hot').textContent=pct(f);el('f').setAttribute('aria-valuetext',pct(f));el('t').setAttribute('aria-valuetext',T.toFixed(1));
+el('therm').innerHTML='Cool failure '+pct(.3125-.25*f)+' · Overall 25%<br>Hot given silence <b>'+pct(h)+'</b> · '+(h>1/6?'Stop':'Continue')+' if f is known<br>Delivered positives per assignment '+pct(.29-.14*f);
+let costs=[16,13.14+18.8*(f-.05),16.94-5.2*(f-.05)];
+el('loss').innerHTML=lines(costs.map((x,i)=>[['Stop now','Read, continue if missing','Read, stop if missing'][i],x,x.toFixed(2)+' loss units']),22)
+}document.oninput=draw;document.onreset=()=>setTimeout(draw,0);draw()
+</script></html>

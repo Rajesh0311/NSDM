@@ -140,6 +140,8 @@
     "ace-simulator.html",
     "noca-lab.html",
     "capacity-lab.html",
+    "silicon-lab.html",
+    "lab/silicon.py",
     "publications/ACE-WP07.pdf",
     "publications/ACE-WP07-results.csv",
     "programme.html",
