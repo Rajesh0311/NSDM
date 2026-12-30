@@ -29,3 +29,6 @@
 @media(max-width:850px){.tel .tel-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.tel .tel-lab-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:550px){.tel .tel-numbers{grid-template-columns:repeat(2,minmax(0,1fr))}.tel .tel-controls,.tel #tel-fields{grid-template-columns:minmax(0,1fr)}.tel .tel-metrics{grid-template-columns:1fr}.tel .tel-hero:before{background:#051b2cdd}.tel section{padding-block:26px}}
 @media(min-width:701px) and (max-width:940px){.ri-nav .ri-primary a[href="/company-lab.html"]{display:none}}
+/* Match the section jump menu to the centred hero and content width. */
+.tel > nav.tel-jump{max-width:var(--max);margin:20px auto;justify-content:center;padding-inline:12px}
+@media(min-width:1120px){.tel > nav.tel-jump{gap:6px}.tel > nav.tel-jump a{padding-inline:8px}}
