@@ -1,30 +1,160 @@
 <!doctype html>
 <html lang="en-ZA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About the NSDM Institute | ACE × NSDM</title><meta name="description" content="Learn how to evaluate AI decisions, test their reliability and calculate what better evidence, human review and computation are worth.">
+<title>About the NSDM Institute | ACE × NSDM</title><meta name="description" content="An independent South African research and learning programme exploring the science, engineering and economics of reliable, cost-effective intelligence. Explore open experiments, tools, mathematics and industry research.">
 <link rel="canonical" href="https://neuro-symbolic-decisions.co.za/about.html"><meta property="og:title" content="About the NSDM Institute | ACE × NSDM">
-<meta property="og:description" content="Learn how to evaluate AI decisions, test their reliability and calculate what better evidence, human review and computation are worth."><meta property="og:url" content="https://neuro-symbolic-decisions.co.za/about.html">
-<meta property="og:image" content="https://neuro-symbolic-decisions.co.za/assets/study1.webp">
+<meta property="og:description" content="An independent South African research and learning programme exploring the science, engineering and economics of reliable, cost-effective intelligence. Explore open experiments, tools, mathematics and industry research."><meta property="og:url" content="https://neuro-symbolic-decisions.co.za/about.html">
+<meta property="og:image" content="https://neuro-symbolic-decisions.co.za/assets/universe_reliable_intelligence.webp">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/site.css?v=20261220g"><script defer src="/assets/main.js?v=20261220b"></script>
-<link rel="stylesheet" href="/assets/telecom.css?v=20261230"></head><body><a class="ri-skip" href="#main">Skip to content</a>
+<link rel="stylesheet" href="/assets/telecom.css?v=20261230"><style>
+.about-v2{--night:#071b2c;--gold:#ffcf87;--mint:#a3eee0;max-width:1280px;margin:auto;padding:22px clamp(14px,3vw,40px) 50px}
+.about-v2 section{max-width:none;padding-inline:0;margin:0 0 18px;scroll-margin-top:120px}
+.about-v2 section:not(.hero){padding-block:34px}
+.about-v2 h2{max-width:unset;line-height:1.08;text-wrap:balance;font-size:clamp(28px,4vw,43px)}
+.about-v2 p{line-height:1.65}
+.about-v2 .intro{max-width:76ch;font-size:18px;margin:0 0 24px}
+.about-v2 .about-hero{background:var(--night);border-radius:25px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.93fr);align-items:stretch;min-height:460px;color:white;padding:0;margin-bottom:0}
+.about-v2 .hero-copy{padding:clamp(24px,4.6vw,65px);align-self:center;position:relative;z-index:1}
+.about-v2 .hero-copy h1{font-size:clamp(36px,4.9vw,65px);line-height:1.04;letter-spacing:-.05em;margin-bottom:20px}
+.about-v2 .hero-copy em{color:var(--gold);font-style:normal}
+.about-v2 .hero-copy .eyebrow{color:var(--mint)}
+.about-v2 .hero-copy p{color:#dcebf2;margin:0 0 20px;font-size:clamp(16px,1.6vw,19px)}
+.about-v2 .hero-copy .button{background:#a3eee0;color:#09272c;border-color:#a3eee0}
+.about-v2 .hero-copy .button.secondary{color:white;background:transparent;border-color:#8eb2bf}
+.about-v2 .hero-image{min-width:0;position:relative;margin:0;background:#071b2c}
+.about-v2 .hero-image img{width:100%;height:100%;object-fit:cover;object-position:62% center;position:absolute;inset:0}
+.about-v2 .hero-image:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071b2c 0%,transparent 30%)}
+.about-v2 .about-jump{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:20px auto 10px}
+.about-v2 .about-jump a{border:1px solid #c7dcd6;border-radius:100px;background:#fff;padding:8px 13px;font-size:14px;font-weight:700;color:#07575b}
+.about-v2 .about-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.about-v2 .about-card{border:1px solid var(--line);border-radius:18px;padding:22px;background:white;min-width:0}
+.about-v2 .about-card h3{font-size:21px;line-height:1.22}
+.about-v2 .about-card p{margin:8px 0 14px;font-size:16px}
+.about-v2 .about-card a{display:block;margin-top:8px}
+.about-v2 .about-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-v2 .discipline{border-top:4px solid #11898c}
+.about-v2 .discipline:nth-child(2){border-color:#537ba9}
+.about-v2 .discipline:nth-child(3){border-color:#c68a41}
+.about-v2 .image-story{display:grid;grid-template-columns:1fr 1fr;background:#0b2335;border-radius:22px;overflow:hidden;align-items:stretch;margin:24px 0}
+.about-v2 .image-story figure{margin:0;min-height:300px;position:relative}
+.about-v2 .image-story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.about-v2 .image-story>div{padding:clamp(22px,4vw,44px);align-self:center}
+.about-v2 .image-story h3{font-size:clamp(24px,3vw,34px);color:#fff}
+.about-v2 .image-story p{color:#d5e5ed}
+.about-v2 .image-story a:not(.button){color:#a3eee0}
+.about-v2 .image-story .eyebrow{color:var(--mint)}
+.about-v2 .map{background:linear-gradient(135deg,#071b2c,#0c3741);color:#fff;border-radius:24px;padding:clamp(16px,3.5vw,38px)}
+.about-v2 .map-top{border:1px solid #426775;border-radius:15px;padding:18px;text-align:center;background:#153b49;max-width:780px;margin:auto}
+.about-v2 .map-top h3{font-size:23px;margin:0;color:#fff}
+.about-v2 .map-top p{margin:4px 0 0;color:#c7e2e7}
+.about-v2 .map-arrow{text-align:center;font-size:25px;color:var(--mint);line-height:1.6}
+.about-v2 .map-lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.about-v2 .map-lane{border:1px solid #426775;background:#0d293a;border-radius:16px;padding:15px;min-width:0;display:flex;flex-direction:column;gap:8px}
+.about-v2 .map-lane h3{color:var(--gold);font-size:18px;margin:4px 4px 6px}
+.about-v2 .map-link{display:block;background:#183c4b;border:1px solid #496d7c;border-radius:10px;padding:12px;color:#fff;font-size:16px;line-height:1.25}
+.about-v2 section .map-link:not(.button){text-decoration:none}
+.about-v2 .map-link:hover,.about-v2 .map-link:focus-visible{background:#255364;outline:2px solid #a3eee0}
+.about-v2 .map-link span{display:block;color:#cce3e9;font-size:13px;line-height:1.5;font-weight:400;margin-top:5px}
+.about-v2 .map-caption{color:#d4e5ea;text-align:center;font-size:14px;margin:12px 0 0}
+.about-v2 .metric-card strong{display:block;font-size:clamp(29px,3.5vw,44px);color:#075d63;line-height:1.12;letter-spacing:-.04em;margin:3px 0 10px}
+.about-v2 .metric-card .metric-kind{font-size:13px;color:#486668;font-weight:700}
+.about-v2 .tool-card{display:flex;flex-direction:column}
+.about-v2 .tool-card a{margin-top:auto}
+.about-v2 .math-line{background:#eff6f4;border-radius:12px;padding:16px;font-size:clamp(17px,2vw,24px);font-weight:700;color:#07575b;line-height:1.45;margin:12px 0}
+.about-v2 .guide-paths{margin-top:0}
+.about-v2 .guide-paths article{border:1px solid #d5e2df}
+.about-v2 .proof-note{background:#fff7e8;border:1px solid #e8d5ad;border-radius:16px;padding:18px;margin-top:16px}
+.about-v2 .closing{background:#e6f2ef;border-radius:20px;padding:26px!important}
+.about-v2 :focus-visible{outline:3px solid #bd7c27;outline-offset:4px}
+@media(max-width:850px){.about-v2 .about-hero{grid-template-columns:1fr;min-height:auto}.about-v2 .hero-image{height:clamp(220px,48vw,380px)}.about-v2 .hero-image:after{background:linear-gradient(180deg,#071b2c,transparent 30%)}.about-v2 .about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-v2 .map-lanes{grid-template-columns:1fr}.about-v2 .image-story{grid-template-columns:1fr}.about-v2 .image-story figure{min-height:250px}.about-v2 .map-lane{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.about-v2 .map-lane h3{grid-column:1/-1}}
+@media(max-width:550px){.about-v2 .about-grid,.about-v2 .about-pair,.about-v2 .map-lane{grid-template-columns:1fr}.about-v2 .about-card{padding:17px}.about-v2 .hero-copy{padding:24px}.about-v2 .about-jump{justify-content:flex-start}.about-v2 .about-jump a{font-size:13px}.about-v2 section:not(.hero){padding-block:24px}}
+</style></head><body><a class="ri-skip" href="#main">Skip to content</a>
 <header><nav class="ri-nav" aria-label="Main">
 <a class="brand" href="/index.html"><span class="mark"><img src="/assets/nsdm-boundary-monolith-reversed.svg" width="24" height="24" alt=""></span>NSDM Institute</a>
 <div class="ri-primary"><a href="/index.html">Home</a><a href="/about.html" aria-current="page">About</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/company-lab.html">Company Lab</a><a href="/telecoms.html">AI Telecoms</a><a href="/mathematics.html">Mathematical Atlas</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div>
 <details class="ri-menu"><summary>All pages</summary><div class="ri-options"><div><strong>Explore</strong><a href="/about.html">About &amp; how to start</a><a href="/index.html">Home</a><a href="/programme.html">Programme</a><a href="/research.html">Research</a><a href="/evidence.html">Experiments</a><a href="/company-lab.html">Company Lab</a><a href="/telecoms.html">AI Telecoms</a><a href="/papers.html">Papers</a><a href="/tools.html">Tools</a></div><div><strong>Learn</strong><a href="/mathematics.html">Mathematical Atlas</a><a href="/reading-room.html">Reading room</a><a href="/what-is-a-neurosymbolic-decision-machine.html">What is an NSDM?</a><a href="/primers.html">Scientific primers</a><a href="/neurosymbolic-ai.html">Neuro-symbolic AI</a><a href="/architecture.html">Architecture</a><a href="/frontier.html">Frontier research</a></div><div><strong>Apply</strong><a href="/review-value.html">Review value</a><a href="/field-lab.html">Field lab</a><a href="/action-states.html">Action states</a><a href="/governance.html">Governance</a><a href="/use-cases.html">Use cases</a><a href="/verticals.html">Industries</a><a href="/index.html#contact">Contact</a></div></div></details>
 </nav></header>
-<main id="main" class="studio about">
-<section class="hero"><div class="split"><div>
-<div class="eyebrow">About the NSDM Institute</div>
-<h1>When should we trust an AI decision?</h1>
-<p class="lead">We teach you how to check an AI recommendation, decide when a person should step in and measure whether the result was worth the cost.</p>
-<div class="button-row"><a class="button" href="#example">Try an example</a><a class="button secondary" href="#paths">Find your starting point</a></div>
-</div><figure class="about-art"><img class="study-art" src="/assets/study1.webp" width="1536" height="1024" alt="A mechanical gate sends individual marbles along different paths."><figcaption>One decision at a time. What can go through, what needs checking and what must wait?</figcaption></figure></div></section>
-<section><div class="eyebrow">Our purpose</div><h2>Reliable intelligence should be affordable and open to scrutiny.</h2>
-<p class="lead">Our mission is to help people prove when more evidence, more computing power or another opinion improves an outcome. We start with a decision, compare it with a simpler alternative and count what went wrong as well as what worked.</p>
-<div class="source-pair"><div><h3>NSDM · Neurosymbolic Decision Machine</h3><p>Neural models recognise patterns. Explicit rules check facts, evidence and permissions. Together they help decide whether to act, ask a question, wait or involve a person.</p><a href="/index.html#neurosymbolic-example">Follow a repair request →</a></div>
-<div><h3>ACE · Accelerated Computing Engineering</h3><p>We test how hardware and software affect the same decision. A faster processor may save little time if most of the work is waiting for data or approval.</p><a href="/tools.html#speed">Test a speed claim →</a></div></div>
+<main id="main" class="studio about about-v2">
+<section class="hero about-hero" aria-labelledby="about-title">
+<div class="hero-copy"><div class="eyebrow">NSDM Institute · ACE × NSDM</div><h1 id="about-title">The science, engineering and economics of <em>reliable intelligence.</em></h1>
+<p>We are an independent research and learning programme based in South Africa, investigating how intelligent systems can make justified decisions, deliver them efficiently and demonstrate real value.</p>
+<p>For researchers, engineers, founders and organisations navigating the transition from AI that advises to AI that acts.</p>
+<div class="button-row"><a class="button" href="#navigation-map">Explore the programme</a><a class="button secondary" href="#achievements">See the evidence</a></div></div>
+<figure class="hero-image"><img src="/assets/universe_reliable_intelligence.webp" alt="Conceptual artwork connecting energy generation, silicon, computing infrastructure, intelligent systems and a human working with an android." fetchpriority="high"></figure>
 </section>
+<nav class="about-jump" aria-label="About page sections"><a href="#purpose">Mission</a><a href="#navigation-map">Site map</a><a href="#achievements">Achievements</a><a href="#paths">How to benefit</a><a href="#toolkit">Tools</a><a href="#math-papers">Math &amp; papers</a><a href="#example">Try a lesson</a><a href="#integrity">Research integrity</a></nav>
+
+<section id="purpose"><div class="eyebrow">What we are building</div><h2>Intelligence is not valuable simply because it is powerful.</h2><p class="intro">Our vision is a world in which people can assess intelligent systems by their demonstrated outcomes, not their fluency, speed or scale alone. Our mission is to develop accessible, reproducible methods for deciding what evidence, computation and human intervention are worth paying for — and testing whether they achieve the intended result.</p><div class="proof-note" style="margin:0 0 20px"><strong>Our central research question:</strong> How do we determine what intelligence, evidence, computation and human intervention are worth paying for, and prove that they produced the intended outcome?</div>
+<div class="about-grid">
+<article class="about-card discipline"><h3>Science · Can we know?</h3><p>Study uncertainty, evidence sufficiency, causal inference, calibration and failure modes. Learn to distinguish a plausible prediction from a justified conclusion.</p><a href="/research.html">Research questions →</a></article>
+<article class="about-card discipline"><h3>Engineering · Can we deliver?</h3><p>Study GPU kernels, memory, distributed systems, networks, energy, agent orchestration and physical action. Make speed and reliability measurable without changing the decision.</p><a href="/programme.html#gpu-platform">ACE engineering programme →</a></article>
+<article class="about-card discipline"><h3>Economics · Is it worth it?</h3><p>Study opportunity cost, decision loss, scarce review capacity, inference spend, infrastructure dependencies and returns on verified outcomes.</p><a href="/systems.html">Systems economics lab →</a></article>
+</div>
+<div class="about-pair" style="margin-top:16px">
+<article class="about-card"><h3>NSDM · Neurosymbolic Decision Machine</h3><p>Neural models generate patterns and recommendations. Symbolic checks evaluate the evidence, explicit rules, permissions and state of the world. A decision boundary determines whether to answer, act, clarify, abstain, block or escalate.</p><a href="/what-is-a-neurosymbolic-decision-machine.html">Understand the decision machine →</a></article>
+<article class="about-card"><h3>ACE · Accelerated Computing Engineering</h3><p>ACE investigates how the underlying machines execute these decisions: computational kernels, memory movement, latency, serving capacity and energy. An optimization earns its place only when it preserves the specified outcome and authority constraints.</p><a href="/programme.html">Explore the engineering curriculum →</a></article></div>
+<div class="image-story"><figure><img src="/assets/intelligence_crucible.webp" alt="A conceptual android above a luminous mathematical space-time structure connected to computing hardware." loading="lazy"></figure><div><div class="eyebrow">Our frontier</div><h3>From the GPU kernel to the human decision.</h3><p>We connect layers often evaluated in isolation: energy and chips, infrastructure, models, applications, human authority and economic outcomes. As AI gains agency and a physical presence, the cost of acting without justification becomes even more important.</p><p>Predictive world models, physical AI, AI-native networks and autonomous systems are research directions, not claims of solved capabilities.</p><a href="/frontier-lab.html">Explore frontier research →</a></div></div>
+</section>
+
+<section id="navigation-map"><div class="eyebrow">Interactive site map</div><h2>One research programme. Three ways to explore it.</h2><p class="intro">Start with a question, learn the underlying principles, run a test, and decide what the evidence supports. Every node below opens a relevant part of the institute.</p>
+<div class="map"><div class="map-top"><h3>Reliable intelligence</h3><p>Evidence → justified decision → efficient execution → assessed outcome</p></div><div class="map-arrow" aria-hidden="true">↓</div>
+<div class="map-lanes">
+<div class="map-lane"><h3>Learn &amp; understand</h3>
+<a class="map-link" href="/programme.html">Programme<span>Structured science, engineering and economics curriculum</span></a>
+<a class="map-link" href="/mathematics.html">Mathematical Atlas<span>Equations, assumptions and worked models</span></a>
+<a class="map-link" href="/reading-room.html">Reading Room<span>Book-guided investigations and critical reading</span></a>
+<a class="map-link" href="/primers.html">Scientific primers<span>Concepts for readers new to the discipline</span></a></div>
+<div class="map-lane"><h3>Investigate &amp; reproduce</h3>
+<a class="map-link" href="/research.html">Research<span>Thesis, questions, open problems and limits</span></a>
+<a class="map-link" href="/evidence.html">Experiments<span>Results, controls, failed tests and evidence</span></a>
+<a class="map-link" href="/papers.html">Papers &amp; essays<span>Working manuscripts and their review status</span></a>
+<a class="map-link" href="/reliable-intelligence.html">Research workbench<span>New models, datasets, evidence ledger and agenda</span></a></div>
+<div class="map-lane"><h3>Apply &amp; evaluate</h3>
+<a class="map-link" href="/tools.html">Decision tools<span>Readiness, verification, governance and cost</span></a>
+<a class="map-link" href="/company-lab.html">Company Lab<span>Public-information industry simulations</span></a>
+<a class="map-link" href="/telecoms.html">AI Telecoms<span>African and global telecom evidence and models</span></a>
+<a class="map-link" href="/systems.html">Systems economics<span>GPU finance, coding costs and market reach</span></a></div></div>
+<div class="map-arrow" aria-hidden="true">↓</div><div class="map-top"><h3>A decision you can defend</h3><p>Document your assumptions, compare alternatives, measure the outcome, and revise the decision if the evidence changes.</p></div>
+<p class="map-caption">These are complementary paths, not prerequisites. Return to any stage as your question evolves.</p></div></section>
+
+<section id="achievements"><div class="eyebrow">Research achievements · December 2026 snapshot</div><h2>What we have built — and what we have learned.</h2><p class="intro">The programme has moved from a conceptual decision boundary to benchmark analysis, engineering evidence, economic experiments and usable public research tools. The figures below describe distinct collections and tests, not a combined sample or proof of commercial deployment.</p>
+<div class="about-grid">
+<article class="about-card metric-card"><span class="metric-kind">Benchmark case analysis</span><strong>46 / 60</strong><h3>Labels matched; authority remains difficult</h3><p>Only one of six unclear-authority cases was recognised. This exposes why overall accuracy can conceal a critical failure mode.</p><a href="/review-value.html">Inspect the confusion analysis →</a></article>
+<article class="about-card metric-card"><span class="metric-kind">Synthetic development replay</span><strong>203 vs 256</strong><h3>Fewer readings, same screen decisions</h3><p>Early exit matched fixed-pair outcomes on 128 existing development cases. It is not a measured latency or energy saving.</p><a href="/observation-cost.html">Read the experiment →</a></article>
+<article class="about-card metric-card"><span class="metric-kind">ACE engineering evidence</span><strong>Gate 1</strong><h3>CPU memory locality experiment</h3><p>Completed, versioned CPU work establishes a measured baseline for architecture studies, not GPU or cluster performance.</p><a href="/evidence.html">Open the engineering evidence →</a></article>
+<article class="about-card metric-card"><span class="metric-kind">Systems economics · constructed grids</span><strong>7,552</strong><h3>Reproducible sensitivity comparisons</h3><p>Explore GPU fleet economics, passing coding changes and South African digital reach. Each combination is a scenario, not a company result.</p><a href="/systems.html#sources">Download the models →</a></article>
+<article class="about-card metric-card"><span class="metric-kind">Telecom research collection</span><strong>89 / 632</strong><h3>Operator entries / model scenarios</h3><p>A searchable operator watchlist and seven interactive decision models connect network, customer and service economics.</p><a href="/telecoms.html">Explore AI Telecoms →</a></article>
+<article class="about-card metric-card"><span class="metric-kind">New structural development experiments</span><strong>334</strong><h3>Four mathematical decision models</h3><p>Test correlated errors, common-mode fallback failures, evidence gates and cost per verified resolution. Synthetic cases and source ledger are separate.</p><a href="/reliable-intelligence.html#datasets">Explore datasets and methods →</a></article></div>
+<div class="proof-note"><strong>Progress includes results that fail.</strong> We record null results, missed acceptance thresholds, unfinished decisions and unsupported claims alongside successes. Exploratory runs and synthetic fixtures are not independently replicated findings or guarantees of performance in your organisation. <a href="/evidence.html">Inspect the experimental record.</a></div>
+</section>
+<section id="paths"><div class="eyebrow">Practical pathways</div><h2>What can you gain from using the programme?</h2><p class="intro">Choose a relevant problem. Work through the appropriate methods, use the tools and leave with a testable artifact rather than just a collection of insights.</p>
+<div class="guide-paths">
+<article><h3>Individuals, students &amp; independent researchers</h3><p>Build AI literacy that includes statistics, evidence, decision theory and computer architecture. Use worked examples and reproduce a small experiment to build a portfolio of defensible technical work.</p><p><strong>Take away:</strong> a research notebook, dataset, measured baseline or mathematical explanation.</p><a href="/programme.html">Follow the curriculum →</a><a href="/reading-room.html">Learn through the Reading Room →</a></article>
+<article><h3>Engineers, AI builders &amp; technical teams</h3><p>Compare models and serving paths without hiding retries, refusals or failed tasks. Understand GPU and memory bottlenecks, retrieval reliability, agent authority and the real cost of a passing outcome.</p><p><strong>Take away:</strong> a benchmark plan, acceptance criteria, failure fixtures and a cost comparison.</p><a href="/ace-simulator.html">Explore execution choices →</a><a href="/field-lab.html">Test a workflow →</a></article>
+<article><h3>Founders, executives &amp; enterprise teams</h3><p>Screen AI opportunities before buying tools or scaling a pilot. Prioritise decisions by value and risk; assess evidence readiness, verify governance, price human review and compare against the current workflow.</p><p><strong>Take away:</strong> a prioritised use-case shortlist, pilot hypotheses and a decision record.</p><a href="/tools.html#readiness">Assess AI readiness →</a><a href="/company-lab.html">Explore company simulations →</a></article>
+<article><h3>Telecom, industrial &amp; sector specialists</h3><p>Explore AI-RAN, network optimisation, customer service, access, reliability and edge economics. Compare public company information with explicit synthetic assumptions, then identify what must be measured locally. Eight Company Lab simulations include decisions involving MTN, Vodacom, Telkom, Netflix, Prime Video, Google and Takealot, as well as infrastructure financing.</p><p><strong>Take away:</strong> a sector-specific evidence collection, scenario dataset and validation plan.</p><a href="/telecoms.html">Open AI Telecoms →</a><a href="/verticals.html">Explore industry applications →</a></article></div>
+<div class="image-story"><figure><img src="/assets/scene_02_roof_of_the_machine.webp" alt="Conceptual illustration of computational infrastructure and the physical limits of a machine." loading="lazy"></figure><div><div class="eyebrow">From learning to a company pilot</div><h3>Make the investment decision measurable.</h3><p>Start with a decision, not an AI vendor. Define a current baseline and an outcome target. Audit evidence, compare options, price mistakes and waiting, test on representative data, and agree on a human escalation path before deployment.</p><p>Use the labs to design the pilot, not to claim that a synthetic result will occur in production. Use fictional, properly authorised or de-identified data; never enter confidential records into public tools.</p><a href="/tools.html#record">Create a decision record →</a></div></div>
+</section>
+
+<section id="toolkit"><div class="eyebrow">Public decision toolkit</div><h2>Six tools for better decisions about AI.</h2><p class="intro">The browser-based exercises turn research concepts into a practical assessment. They are exploratory decision aids, not audit certifications or production security controls.</p>
+<div class="about-grid">
+<article class="about-card tool-card"><h3>AI Readiness Assessment</h3><p>Check decision ownership, available evidence, governance and override arrangements before starting a pilot.</p><a href="/tools.html#readiness">Assess readiness →</a></article>
+<article class="about-card tool-card"><h3>Use-Case Scorer</h3><p>Compare opportunities by value, risk, evidence, governance and actionability. Challenge why one case outranks another.</p><a href="/tools.html#use-cases">Score a use case →</a></article>
+<article class="about-card tool-card"><h3>RAG Readiness / Data-Rot Audit</h3><p>Investigate stale evidence, incompatible documents, traceability and source authority in retrieval systems.</p><a href="/tools.html#rag">Check retrieval readiness →</a></article>
+<article class="about-card tool-card"><h3>Decision-Boundary Checklist</h3><p>Test whether a proposed answer is supported, underspecified, contradicted or blocked by unclear authority.</p><a href="/tools.html#boundary">Check a decision →</a></article>
+<article class="about-card tool-card"><h3>TokenOps Cost Card</h3><p>Relate AI spend to justified decisions, refusals and wasted attempts, rather than treating token volume as value.</p><a href="/tools.html#tokenops">Estimate decision cost →</a></article>
+<article class="about-card tool-card"><h3>Governance Workbench</h3><p>Explore a case-initiation prototype with identity, tenant scope, authority, versioning and audit receipts. It does not prove tenant isolation.</p><a href="/tools.html#workbench">Simulate case creation →</a></article></div>
+<p>For deeper experimentation, try the <a href="/tools.html#ace-labs">ACE systems simulator and capacity labs</a>, the <a href="/reliable-intelligence.html">four new reliability models</a> or the <a href="/telecoms.html#experiments">telecom decision experiments</a>.</p></section>
+
+<section id="math-papers"><div class="eyebrow">Mathematics, knowledge &amp; publications</div><h2>Learn the mathematics behind the decision.</h2><p class="intro">Each method should make a question testable, expose assumptions and connect to measurable quantities. The Atlas spans decision science, causal inference, operations research, information acquisition, computing limits and agent constraints.</p>
+<div class="about-grid">
+<article class="about-card"><h3>Value of information</h3><div class="math-line">Net value = expected reduction in decision loss − acquisition cost</div><p>When should we ask another question, acquire another observation or involve a reviewer? Use a declared loss function and examine the limits.</p><a href="/mathematics.html#evsi">Explore information value →</a></article>
+<article class="about-card"><h3>Compute performance</h3><div class="math-line">Throughput ≤ min(peak compute, bandwidth × arithmetic intensity)</div><p>The roofline bound explains why more compute may not help a memory-bound workload. Actual throughput still needs measurement.</p><a href="/mathematics.html#roof">Explore the roofline model →</a></article>
+<article class="about-card"><h3>Verified unit economics</h3><div class="math-line">Cost per verified outcome = total cost / verified outcomes</div><p>Keep failures and retries in the numerator. If there are no verified outcomes, this ratio is undefined, not free.</p><a href="/mathematics.html#value">Explore outcome economics →</a></article></div>
+<div class="about-pair" style="margin-top:16px">
+<article class="about-card"><h3>Working papers &amp; NeuroAlchemist essays</h3><p>Follow the programme's evolving arguments on decision boundaries, entropy of choice, observation cost, preserving UNKNOWN, acceleration, human intervention and full-stack intelligence economics. Read the methods, version and stated review status before treating a claim as established.</p><a href="/papers.html">Browse publications →</a></article>
+<article class="about-card"><h3>Reading Room &amp; curated datasets</h3><p>Connect reading to experiments through chapter, page and figure references where verified, original exercises, mathematical questions and independent source records. Download synthetic scenario datasets and reproduction materials, keeping them distinct from publisher or company observations.</p><a href="/reading-room.html">Explore the annotated reading guides →</a><a href="/reliable-intelligence.html#datasets">Inspect downloadable research data →</a></article></div></section>
 <section id="example"><div class="eyebrow">A two-minute lesson · Synthetic data</div>
 <h2>Should a person check every answer?</h2>
 <p>A team receives 120 cases. It can review only 30. Every policy blocks the same 17 cases for missing evidence or authority. The rest must finish within 850 seconds each. Which policy would you choose?</p>
@@ -39,18 +169,9 @@
 <p><strong>Now add a service requirement.</strong> If at least 63 answers must arrive on time, only the direct policy qualifies. It also makes 37 errors. If that is unacceptable, none of the three policies meets both requirements.</p>
 <p class="fine">This exercise reuses the <a href="/lab/baseline.csv">Field Lab baseline</a>. Costs are illustrative. No customer outcomes or measured savings are implied.</p>
 <a class="button" href="/field-lab.html#routing">Change the review budget</a></section>
-<section id="paths"><div class="eyebrow">How to use this site</div><h2>Start with the question you need to answer.</h2>
-<div class="guide-paths">
-<article><span>01 / Learn</span><h3>How does it work?</h3><p>Learn the difference between confidence, evidence and permission. Choose a worked example in the Reading Room. No book purchase or coding required.</p><a href="/primers.html">Learn the basics →</a><a href="/reading-room.html">Browse the twelve guides →</a></article>
-<article><span>02 / Build</span><h3>Will it work under pressure?</h3><p>Change one assumption in a lab. Compare the outcome with the baseline. Download the data, rerun it and write down what would make your design fail.</p><a href="/field-lab.html">Run a lab →</a><a href="/programme.html">Follow the programme →</a></article>
-<article><span>03 / Decide</span><h3>Is it worth paying for?</h3><p>Pick a service target. Include mistakes, delays and human time. Compare against your current process and save a decision record using fictional or de-identified inputs.</p><a href="/tools.html#cost">Price a verified outcome →</a><a href="/tools.html#tools">Explore six decision tools →</a><a href="/tools.html#record">Create a record →</a></article>
-<article><span>04 / Verify</span><h3>How strong is the claim?</h3><p>Check the data source, comparison and failure cases. Look for a fresh test before relying on an exploratory result. Follow the paper’s stated review status.</p><a href="/evidence.html">Inspect the experiments →</a><a href="/papers.html">Read the papers →</a></article>
-</div></section>
-<section><div class="eyebrow">Our evidence standard</div><h2>What have we actually shown?</h2>
-<p><strong>A benchmark</strong> records what happened on a defined set of examples. In <a href="/review-value.html">one 60-item test</a>, the model recognised only one of six unclear-authority cases. That result describes those items.</p>
-<p><strong>A simulation</strong> shows what follows from its assumptions. Our <a href="/evidence.html#thermal">thermal experiment</a> compares two ways of collecting information. A physical installation would need its own measurements.</p>
-<p><strong>A field claim</strong> needs observed outcomes and a credible comparison. Before saying an intervention helped, ask what would have happened without it. Track failures, delays and costs over the same period.</p>
-<hr><p>Rajesh Singh leads this independent research and teaching programme at MetaForgeX AI in Johannesburg, South Africa. The site shares working papers, experiments and reusable teaching tools for readers worldwide.</p>
-<a href="/index.html#contact">Contact the programme →</a></section></main>
+
+<section id="integrity"><div class="eyebrow">Research integrity &amp; independence</div><h2>A programme that can be challenged.</h2><div class="about-grid"><article class="about-card"><h3>Evidence before confidence</h3><p>Distinguish observed results, public-source claims, constructed scenarios and hypotheses. Date and attach provenance; retain missing information as unknown.</p></article><article class="about-card"><h3>Reproducibility before scale</h3><p>Compare a candidate with an explicit baseline, disclose the sample and costs, preserve adverse outcomes, and state what would overturn the conclusion.</p></article><article class="about-card"><h3>Independence before promotion</h3><p>The institute is an independent research and teaching initiative, not an accredited degree programme or a claim of endorsement by the companies discussed. Company simulations do not imply participation.</p></article></div>
+<div class="closing" style="margin-top:20px"><h3>Independent research, built from Johannesburg for a global audience.</h3><p>Rajesh Singh leads ACE × NSDM at MetaForgeX AI. The programme develops working papers, experiments and reusable learning tools for the next generation of AI-enabled decision-making. We welcome rigorous scrutiny, collaboration and new research questions.</p><div class="button-row"><a class="button" href="/programme.html">Start learning</a><a class="button secondary" href="/index.html#contact">Contact the programme</a></div></div></section>
+</main>
 <script type="application/json" id="lesson-data">[{"correct": 66, "wrong": 37, "blocked": 17, "capacity": 0, "late": 0, "spend": 120}, {"correct": 52, "wrong": 10, "blocked": 17, "capacity": 34, "late": 7, "spend": 180}, {"correct": 21, "wrong": 3, "blocked": 17, "capacity": 73, "late": 6, "spend": 180}]</script><footer><p>ACE × NSDM · Independent research by Rajesh Singh · MetaForgeX AI · Johannesburg</p>
 <p><a href="/programme.html">Research programme</a> · <a href="/evidence.html">Experimental record</a> · <a href="/index.html#contact">Contact</a></p></footer></body></html>
